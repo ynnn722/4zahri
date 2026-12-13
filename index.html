@@ -1,1442 +1,1563 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>주식회사 네자리컴퍼니 (4zahri) | 경량 AI 업무 시스템 내자리(MyAiDeck)</title>
-  <meta name="description" content="주식회사 네자리컴퍼니(4zahri) 공식 홈페이지. 전산 인력 없이 바로 켜서 업무·권한·인수인계 기록을 쌓는 경량 업무 시스템 내자리(MyAiDeck)를 소개합니다." />
-  <meta name="theme-color" content="#FFFFFF" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="4zahri · 주식회사 네자리컴퍼니" />
-  <meta property="og:title" content="주식회사 네자리컴퍼니 (4zahri) | 내자리(MyAiDeck)" />
-  <meta property="og:description" content="일하는 사람이 편해지고, 우리 회사의 기준이 남는 경량 AI 업무 시스템." />
-  <meta property="og:locale" content="ko_KR" />
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2744'/%3E%3Cpath fill='%23FFFFFF' fill-rule='evenodd' d='M36.5 14h8v24h5.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H44.5v4.5a1.5 1.5 0 0 1-1.5 1.5h-6.5a1.5 1.5 0 0 1-1.5-1.5V46H14.5a2 2 0 0 1-2-2v-3.5a2 2 0 0 1 .4-1.2L34.7 15a2 2 0 0 1 1.8-1Zm0 11L24 38h12.5Z'/%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    body {
-      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      color: #1E293B;
-      background-color: #FFFFFF;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      margin: 0;
-    }
-
-    :lang(ko) { word-break: keep-all; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    .display-tight { letter-spacing: -0.03em; }
-
-    /* Calm, Eye-Friendly Brand Palette */
-    .bg-surface { background-color: #F8FAFC; }
-    .bg-navy { background-color: #0F2744; }
-    .hover\:bg-navy-hover:hover { background-color: #1A3A5F; }
-    .text-navy { color: #0F2744; }
-    .border-navy { border-color: #0F2744; }
-    .hover\:border-navy:hover { border-color: #0F2744; }
-    .text-accent { color: #2563EB; }
-    .text-coffee { color: #8C4A1C; }
-
-    .shadow-soft {
-      box-shadow: 0 12px 32px -16px rgba(15, 39, 68, 0.08), 0 0 0 1px rgba(15, 39, 68, 0.05);
-    }
-
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    @keyframes fadeGentle {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade { animation: fadeGentle 0.2s ease-out forwards; }
-
-    .carousel-track {
-      display: flex;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .carousel-slide {
-      flex: 0 0 100%;
-      width: 100%;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .animate-fade { animation: none !important; }
-      * { transition-duration: 0.01ms !important; }
-    }
-
-    :focus-visible {
-      outline: 2px solid #2563EB;
-      outline-offset: 2px;
-    }
-  </style>
-</head>
-<body class="bg-white text-slate-800 flex flex-col min-h-screen text-[15px] leading-relaxed">
-
-  <!-- INLINE SVG CI WORDMARK: 4zahri -->
-  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
-    <symbol id="ci-4zahri-wordmark" viewBox="0 0 264 76">
-      <path fill-rule="evenodd" d="M33.5 10 H44.5 V46.5 H52.5 Q54 46.5 54 48 V55 Q54 56.5 52.5 56.5 H44.5 V65 Q44.5 66.5 43 66.5 H34.5 Q33 66.5 33 65 V56.5 H6.5 Q4.5 56.5 4.5 54.5 V49.5 Q4.5 48 5.4 46.8 L31.2 11.4 Q32.1 10 33.5 10 Z M33 25 L18 46.5 H33 Z" />
-      <path d="M62.5 26.5 H97.5 Q99 26.5 99 28 V33.5 Q99 34.8 98 35.8 L76.8 57 H98 Q99.5 57 99.5 58.5 V65 Q99.5 66.5 98 66.5 H62 Q60.5 66.5 60.5 65 V59.5 Q60.5 58.2 61.5 57.2 L82.8 36 H62.5 Q61 36 61 34.5 V28 Q61 26.5 62.5 26.5 Z" />
-      <path fill-rule="evenodd" d="M108.5 36.2 L106.5 29.8 Q106.1 28.4 107.4 27.8 C113.5 25.2 120.2 24.4 127.5 24.4 C140.8 24.4 147.2 30.6 147.2 42.8 V65 Q147.2 66.5 145.7 66.5 H137.4 Q136.2 66.5 136 65.2 L135.6 62.2 C131.8 65.8 126.2 67.4 120 67.4 C110 67.4 103.8 61.8 103.8 53.6 C103.8 45 110.8 40.4 123.8 40.4 H135.8 V39.4 C135.8 34.4 132.4 32.4 125.4 32.4 C120 32.4 114.6 34 110 36.6 Q108.9 37.2 108.5 36.2 Z M135.8 47.4 H125.5 C119 47.4 115.4 49.7 115.4 53.6 C115.4 57.4 118.8 59.8 124.2 59.8 C130.6 59.8 135.8 56.8 135.8 52.2 Z" />
-      <path d="M157 10 H166.5 Q168 10 168 11.5 V30.8 C172.2 26.2 177.8 24.4 184 24.4 C193.8 24.4 198.8 30.6 198.8 42.2 V65 Q198.8 66.5 197.3 66.5 H188.2 Q186.7 66.5 186.7 65 V43.2 C186.7 36.6 183.6 34 178.2 34 C172.6 34 168 37.6 168 43.8 V65 Q168 66.5 166.5 66.5 H157 Q155.5 66.5 155.5 65 V11.5 Q155.5 10 157 10 Z" />
-      <path d="M208.5 26 H217.5 Q219 26 219 27.5 V31.8 C222.5 26.4 227.6 24.4 233.6 24.4 C235.6 24.4 237.2 24.8 238.4 25.4 Q239.4 26 239 27.3 L236.6 35.4 Q236.2 36.6 234.8 36.1 C233.3 35.5 231.6 35.2 229.8 35.2 C223.8 35.2 219.2 38.8 219.2 46 V65 Q219.2 66.5 217.7 66.5 H208.5 Q207 66.5 207 65 V27.5 Q207 26 208.5 26 Z" />
-      <circle cx="250.5" cy="15.5" r="6.8" />
-      <rect x="244.5" y="26.5" width="12" height="40" rx="1.6" />
-    </symbol>
-  </svg>
-
-  <!-- TOP NAVIGATION BAR (Independent Pages: Home | FAQ + Inquiry Modal) -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/70">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 shrink-0 text-left rounded-lg" aria-label="4zahri 홈">
-        <svg class="h-5 w-auto text-navy" fill="currentColor" role="img" aria-label="4zahri"><use href="#ci-4zahri-wordmark"></use></svg>
-        <span data-i18n="hdr_corp" class="hidden sm:inline-block text-xs text-slate-400 font-medium pl-3 border-l border-slate-200">(주)네자리컴퍼니</span>
-      </button>
-
-      <nav aria-label="주요 메뉴" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-slate-100/80">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" data-i18n="nav_home"
-          class="px-6 py-1.5 rounded-full text-sm transition-all">홈</button>
-        <button type="button" data-nav="faq" onclick="navigateTo('faq')" data-i18n="nav_faq"
-          class="px-6 py-1.5 rounded-full text-sm transition-all">FAQ</button>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F2744'/%3E%3Cpath fill='%23FFFFFF' fill-rule='evenodd' d='M36.5 14h8v24h5.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H44.5v4.5a1.5 1.5 0 0 1-1.5 1.5h-6.5a1.5 1.5 0 0 1-1.5-1.5V46H14.5a2 2 0 0 1-2-2v-3.5a2 2 0 0 1 .4-1.2L34.7 15a2 2 0 0 1 1.8-1Zm0 11L24 38h12.5Z'/%3E%3C/svg%3E"
+      rel="icon"
+      type="image/svg+xml" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#ffffff" name="theme-color" />
+    <title>네자리컴퍼니 | 내자리(MyAiDeck)</title>
+    <meta
+      content="메신저, 메일, 캘린더, 엑셀에 흩어진 업무를 한 화면에. 데스크·커피·소톡·스마트 일정부터 사내 AI와 맞춤 업무 모듈까지, 중소기업 업무 플랫폼 내자리(MyAiDeck)."
+      name="description" />
+    <meta content="네자리컴퍼니 | 내자리(MyAiDeck)" property="og:title" />
+    <meta
+      content="내 일은 편해지고, 우리 회사의 일은 이어집니다. 중소기업 업무 플랫폼 내자리(MyAiDeck)."
+      property="og:description" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+      xmlns="http://www.w3.org/2000/svg">
+      <symbol id="ci-4zahri-wordmark" viewBox="0 0 264 76">
+        <path
+          d="M33.5 10 H44.5 V46.5 H52.5 Q54 46.5 54 48 V55 Q54 56.5 52.5 56.5 H44.5 V65 Q44.5 66.5 43 66.5 H34.5 Q33 66.5 33 65 V56.5 H6.5 Q4.5 56.5 4.5 54.5 V49.5 Q4.5 48 5.4 46.8 L31.2 11.4 Q32.1 10 33.5 10 Z M33 25 L18 46.5 H33 Z"
+          fill-rule="evenodd">
+        </path>
+        <path
+          d="M62.5 26.5 H97.5 Q99 26.5 99 28 V33.5 Q99 34.8 98 35.8 L76.8 57 H98 Q99.5 57 99.5 58.5 V65 Q99.5 66.5 98 66.5 H62 Q60.5 66.5 60.5 65 V59.5 Q60.5 58.2 61.5 57.2 L82.8 36 H62.5 Q61 36 61 34.5 V28 Q61 26.5 62.5 26.5 Z">
+        </path>
+        <path
+          d="M108.5 36.2 L106.5 29.8 Q106.1 28.4 107.4 27.8 C113.5 25.2 120.2 24.4 127.5 24.4 C140.8 24.4 147.2 30.6 147.2 42.8 V65 Q147.2 66.5 145.7 66.5 H137.4 Q136.2 66.5 136 65.2 L135.6 62.2 C131.8 65.8 126.2 67.4 120 67.4 C110 67.4 103.8 61.8 103.8 53.6 C103.8 45 110.8 40.4 123.8 40.4 H135.8 V39.4 C135.8 34.4 132.4 32.4 125.4 32.4 C120 32.4 114.6 34 110 36.6 Q108.9 37.2 108.5 36.2 Z M135.8 47.4 H125.5 C119 47.4 115.4 49.7 115.4 53.6 C115.4 57.4 118.8 59.8 124.2 59.8 C130.6 59.8 135.8 56.8 135.8 52.2 Z"
+          fill-rule="evenodd">
+        </path>
+        <path
+          d="M157 10 H166.5 Q168 10 168 11.5 V30.8 C172.2 26.2 177.8 24.4 184 24.4 C193.8 24.4 198.8 30.6 198.8 42.2 V65 Q198.8 66.5 197.3 66.5 H188.2 Q186.7 66.5 186.7 65 V43.2 C186.7 36.6 183.6 34 178.2 34 C172.6 34 168 37.6 168 43.8 V65 Q168 66.5 166.5 66.5 H157 Q155.5 66.5 155.5 65 V11.5 Q155.5 10 157 10 Z">
+        </path>
+        <path
+          d="M208.5 26 H217.5 Q219 26 219 27.5 V31.8 C222.5 26.4 227.6 24.4 233.6 24.4 C235.6 24.4 237.2 24.8 238.4 25.4 Q239.4 26 239 27.3 L236.6 35.4 Q236.2 36.6 234.8 36.1 C233.3 35.5 231.6 35.2 229.8 35.2 C223.8 35.2 219.2 38.8 219.2 46 V65 Q219.2 66.5 217.7 66.5 H208.5 Q207 66.5 207 65 V27.5 Q207 26 208.5 26 Z">
+        </path>
+        <circle cx="250.5" cy="15.5" r="6.8"></circle>
+        <rect height="40" rx="1.6" width="12" x="244.5" y="26.5"></rect>
+      </symbol>
+    </svg>
+    <a class="skip" href="#main"><span data-en="Skip to content">본문 바로가기</span></a>
+    <header class="header">
+      <div class="wrap">
+        <a aria-label="4zahri 홈" class="brand" href="#home">
+          <svg aria-hidden="true" class="wordmark" viewBox="0 0 264 76">
+            <use href="#ci-4zahri-wordmark"></use>
+          </svg>
+          <span class="brandname" data-en="4zahri company">(주)네자리컴퍼니</span>
+        </a>
+        <nav aria-label="주요 메뉴" class="nav">
+          <a href="#product"><span data-en="Product">내자리 소개</span></a>
+          <a href="#adoption"><span data-en="Getting started">도입 안내</span></a>
+          <a href="#faq"><span data-en="FAQ">자주 묻는 질문</span></a>
+        </nav>
+        <div class="head-actions">
+          <button aria-label="Switch to English" class="lang" data-lang="" type="button">EN</button>
+          <button class="btn primary" data-inquiry="general" type="button">
+            <span data-en="Contact">도입 문의</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <button
+            aria-controls="drawer"
+            aria-expanded="false"
+            aria-label="메뉴 열기"
+            class="mobile-menu"
+            id="menuToggle"
+            type="button">
+            ☰
+          </button>
+        </div>
+      </div>
+      <nav aria-label="모바일 메뉴" class="mobile-drawer" hidden="" id="drawer">
+        <a href="#product"><span data-en="Product">내자리 소개</span></a>
+        <a href="#adoption"><span data-en="Getting started">도입 안내</span></a>
+        <a href="#faq"><span data-en="FAQ">자주 묻는 질문</span></a>
+        <button class="lang" data-lang="" type="button">EN</button>
       </nav>
+    </header>
 
-      <div class="flex items-center gap-2.5">
-        <div class="inline-flex rounded-full bg-slate-100 p-0.5 text-xs font-medium" role="group" aria-label="언어 선택">
-          <button id="btn-lang-kr" type="button" onclick="setLanguage('kr')" class="px-2.5 py-1 rounded-full bg-white text-navy shadow-sm">KR</button>
-          <button id="btn-lang-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-slate-500 hover:text-navy">EN</button>
-        </div>
-
-        <button type="button" onclick="openInquiryModal('beta', this)" data-i18n="nav_cta"
-          class="px-4 py-1.5 rounded-full bg-navy hover:bg-navy-hover text-white text-xs font-medium transition-colors">
-          도입 문의
-        </button>
-      </div>
-    </div>
-
-    <nav aria-label="모바일 메뉴" class="md:hidden border-t border-slate-100 px-4 py-2 bg-white/95">
-      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100/80 text-xs">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" data-i18n="nav_home" class="py-1.5 rounded-lg transition-all">홈</button>
-        <button type="button" data-nav="faq" onclick="navigateTo('faq')" data-i18n="nav_faq" class="py-1.5 rounded-lg transition-all">FAQ</button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="flex-1 flex flex-col">
-
-    <!-- PAGE 1: HOME (Standalone & Substantive, Calm & Minimal) -->
-    <section id="page-home" data-page="home" class="page-view flex-1 bg-white animate-fade">
-
-      <!-- 1. Hero & Core Value -->
-      <div class="max-w-5xl mx-auto px-5 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-20">
-        <div class="max-w-2xl">
-          <p data-i18n="hero_eyebrow" class="text-sm font-semibold text-accent mb-4">
-            주식회사 네자리컴퍼니 · 내자리(MyAiDeck)
-          </p>
-          <h1 data-i18n-html="hero_headline" class="text-[2rem] sm:text-[2.85rem] font-bold text-navy leading-[1.22] display-tight">
-            내 일에 자부심을 더하고,<br />우리 회사의 기준을 세우는<br />경량 AI 업무 시스템
-          </h1>
-          <p data-i18n="hero_subcopy" class="mt-5 text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-xl">
-            전산 인력이 따로 없어도 바로 켜서 쓸 수 있습니다. 엑셀과 메신저를 오가며 반복하던 업무와 확인 기록이 그대로 회사의 인수인계 자료로 남습니다.
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-4">
-            <button type="button" onclick="openInquiryModal('beta', this)" data-i18n="hero_cta"
-              class="px-6 py-3 rounded-full bg-navy hover:bg-navy-hover text-white text-sm sm:text-[15px] font-medium transition-colors">
-              초기 1~3호 베타 · 도입 문의
-            </button>
-            <span id="hero-brochure-slot"></span>
-          </div>
-        </div>
-
-        <div class="mt-14 pt-10 border-t border-slate-100 grid md:grid-cols-3 gap-8">
-          <div>
-            <p class="text-xs font-semibold text-slate-400 tabular-nums mb-2">01</p>
-            <h2 data-i18n="pil_1_t" class="text-[15px] font-bold text-navy">필요한 기능만 골라 쓰는 구조</h2>
-            <p data-i18n="pil_1_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">여러 프로그램에 흩어진 업무를 한곳에 모으고, 쓰던 회계·송장 프로그램은 표준 API로 이어 붙입니다.</p>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-slate-400 tabular-nums mb-2">02</p>
-            <h2 data-i18n="pil_2_t" class="text-[15px] font-bold text-navy">담당자가 바뀌어도 남는 기준</h2>
-            <p data-i18n="pil_2_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">숫자 결과뿐 아니라 처리 순서와 확인 기록이 함께 쌓여, 사람이 바뀌어도 업무가 끊기지 않습니다.</p>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-slate-400 tabular-nums mb-2">03</p>
-            <h2 data-i18n="pil_3_t" class="text-[15px] font-bold text-navy">부담 없이 시작하는 AI 검수</h2>
-            <p data-i18n="pil_3_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">일상 업무부터 차근차근 정리하면서, 놓치기 쉬운 단가 누락과 정산 오차는 AI가 마감 전에 먼저 짚어줍니다.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Flagship Solution: 내자리(MyAiDeck) 4 Core Features -->
-      <div class="bg-surface border-y border-slate-200/70 py-14 sm:py-20">
-        <div class="max-w-5xl mx-auto px-5 sm:px-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-9">
-            <div>
-              <p class="text-xs font-semibold text-accent mb-1.5">Flagship Solution</p>
-              <h2 data-i18n="sol_title" class="text-xl sm:text-2xl font-bold text-navy display-tight">대표 솔루션, 내자리(MyAiDeck)</h2>
-              <p data-i18n="sol_sub" class="text-sm text-slate-500 mt-1.5">각자의 업무 자리에 꼭 필요한 메뉴와 요청·확인, 정산 검수를 하나로 담았습니다.</p>
-            </div>
-            <span data-i18n="sol_badge" class="text-xs font-medium text-slate-500">v1.0 · 2026년 12월 출시 및 물류 실증</span>
-          </div>
-
-          <!-- Product Screenshot Sliding Carousel (Add image paths to PRODUCT_SCREENSHOTS below) -->
-          <div id="product-screenshot-slot" role="region" aria-roledescription="carousel" aria-label="내자리(MyAiDeck) 화면 미리보기"
-            tabindex="0" onkeydown="handleCarouselKeydown(event)"
-            class="mb-7 rounded-2xl bg-white border border-slate-200/80 shadow-soft overflow-hidden">
-            <div class="px-4 py-2.5 bg-slate-50/80 border-b border-slate-200/70 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-1.5" aria-hidden="true">
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>
-              </div>
-              <span id="carousel-url-bar" class="text-[11px] font-medium text-slate-400 tracking-tight truncate">app.4zahri.com/myaideck/workspace</span>
-              <span id="carousel-counter" class="text-[11px] font-medium text-slate-500 tabular-nums shrink-0">01 / 03</span>
-            </div>
-
-            <div id="carousel-viewport" class="relative overflow-hidden bg-white select-none"
-              ontouchstart="handleCarouselTouchStart(event)" ontouchend="handleCarouselTouchEnd(event)">
-              <div id="carousel-track" class="carousel-track"></div>
-
-              <button id="carousel-prev-btn" type="button" onclick="stepCarousel(-1)" aria-label="이전 화면"
-                class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-slate-200/90 hover:border-navy text-navy shadow-sm flex items-center justify-center transition-colors">
-                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12.5 5l-5 5 5 5"/></svg>
-              </button>
-              <button id="carousel-next-btn" type="button" onclick="stepCarousel(1)" aria-label="다음 화면"
-                class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-slate-200/90 hover:border-navy text-navy shadow-sm flex items-center justify-center transition-colors">
-                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 5l5 5-5 5"/></svg>
+    <main id="main">
+      <div id="homePage">
+        <section class="hero" id="home">
+          <div class="wrap">
+            <p class="eyebrow" data-en="MyAiDeck · Workspace platform for small businesses">
+              중소기업 업무 플랫폼, 내자리(MyAiDeck)
+            </p>
+            <h1>
+              <span data-en="Make daily work easier.">내 일은 편해지고,</span>
+              <span data-en="Keep your business moving.">우리 회사의 일은 이어집니다.</span>
+            </h1>
+            <p
+              class="lead"
+              data-en="Bring chat, email, schedules and spreadsheets into one workspace. Requests, checks and work logs stay in place so colleagues can pick up right where you left off.">
+              메신저, 메일, 캘린더, 엑셀을 오가며 처리하던 일을 한 화면에 모읍니다. 업무 요청과 확인 기록이
+              그대로 남아 자리를 비워도 동료가 흐름을 이어갈 수 있습니다.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#product">
+                <span data-en="Explore MyAiDeck">제품 살펴보기</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <button class="textlink" data-inquiry="general" type="button">
+                <span data-en="Ask about adoption">도입 문의</span>
+                <span aria-hidden="true">→</span>
               </button>
             </div>
-
-            <div class="px-5 py-4 bg-white border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p id="carousel-slide-title" class="text-sm font-bold text-navy truncate"></p>
-                <p id="carousel-slide-caption" class="text-xs text-slate-500 mt-0.5 leading-relaxed"></p>
-              </div>
-              <div id="carousel-dots" class="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="화면 선택"></div>
-            </div>
+            <p
+              class="note"
+              data-en="No dedicated IT staff needed — we walk through initial setup with your team.">
+              전산 전담 인력이 없는 회사도 바로 시작할 수 있게 초기 환경 설정을 함께 진행합니다.
+            </p>
           </div>
+        </section>
 
-          <div class="grid md:grid-cols-2 gap-5">
-            <div class="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7">
-              <p class="text-xs font-semibold text-slate-400 tabular-nums mb-2">01</p>
-              <h3 data-i18n="f1_t" class="text-base font-bold text-navy">기본 메뉴 + 선택 옵션 &amp; 직무 권한 분리</h3>
-              <p data-i18n="f1_d" class="text-sm text-slate-600 mt-2 leading-relaxed">공통 업무 메뉴를 기본으로 두고 회사에 필요한 기능만 옵션으로 추가합니다. 직급과 담당 업무에 따라 각자 열람할 수 있는 범위를 세밀하게 나눕니다.</p>
-            </div>
-
-            <div class="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7">
-              <p class="text-xs font-semibold text-slate-400 tabular-nums mb-2">02</p>
-              <h3 data-i18n="f2_t" class="text-base font-bold text-navy">결과와 업무 절차를 함께 보관</h3>
-              <p data-i18n="f2_d" class="text-sm text-slate-600 mt-2 leading-relaxed">정산 금액 같은 결과값뿐 아니라 어떤 순서와 기준으로 확인했는지 차곡차곡 남습니다. 담당자가 자리를 비우거나 바뀔 때 바로 꺼내 보는 실무 가이드가 됩니다.</p>
-            </div>
-
-            <div class="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7">
-              <p class="text-xs font-semibold text-coffee mb-2">03</p>
-              <h3 data-i18n="f3_t" class="text-base font-bold text-navy">요청·확인 기능 ‘커피(가칭)’</h3>
-              <p data-i18n="f3_d" class="text-sm text-slate-600 mt-2 leading-relaxed">잡담이 섞이는 메신저 대신 정중한 요청과 명확한 확인 기록만 남기는 전달 기능입니다. ‘노크’, ‘체크’ 등 회사 분위기에 맞는 이름으로 바꿀 수 있습니다.</p>
-            </div>
-
-            <div class="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7">
-              <p class="text-xs font-semibold text-accent tabular-nums mb-2">04</p>
-              <h3 data-i18n="f4_t" class="text-base font-bold text-navy">경량 AI 검수 &amp; 기존 프로그램 연동</h3>
-              <p data-i18n="f4_d" class="text-sm text-slate-600 mt-2 leading-relaxed">쌓인 거래처 단가와 업무 기록을 기준으로 반복 입력을 돕고 정산 오차를 마감 전에 찾아냅니다. 내자리 하나로 쓰거나 기존 회계·송장 프로그램과 API로 연결해 씁니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Expected Impact, Operations/Security & Roadmap -->
-      <div class="max-w-5xl mx-auto px-5 sm:px-6 py-14 sm:py-20 space-y-14">
-        <!-- KPI Strip -->
-        <div>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div>
-              <p class="text-3xl sm:text-4xl font-bold text-navy display-tight tabular-nums">50–60%</p>
-              <p data-i18n="kpi1_l" class="text-sm text-slate-500 mt-1.5">반복 업무 단축</p>
-            </div>
-            <div>
-              <p class="text-3xl sm:text-4xl font-bold text-navy display-tight tabular-nums">70–80%</p>
-              <p data-i18n="kpi2_l" class="text-sm text-slate-500 mt-1.5">정산 오류 감소</p>
-            </div>
-            <div>
-              <p class="text-3xl sm:text-4xl font-bold text-navy display-tight tabular-nums">40–50%</p>
-              <p data-i18n="kpi3_l" class="text-sm text-slate-500 mt-1.5">인수인계 기간 단축</p>
-            </div>
-            <div>
-              <p data-i18n="kpi4_v" class="text-3xl sm:text-4xl font-bold text-accent display-tight tabular-nums">1.5–3주</p>
-              <p data-i18n="kpi4_l" class="text-sm text-slate-500 mt-1.5">표준 도입 기간*</p>
-            </div>
-          </div>
-          <p data-i18n="kpi_note" class="mt-3.5 text-xs text-slate-400">
-            * v1.0 작업 단계 축소 기준 초기 실증 목표치이며, 현장 베타를 통해 계속 검증·보완합니다.
-          </p>
-        </div>
-
-        <!-- 1.5~3 Week Onboarding Steps -->
-        <div class="pt-12 border-t border-slate-100">
-          <div class="mb-7">
-            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Onboarding · 1.5–3 Weeks</p>
-            <h2 data-i18n="ob_title" class="text-xl font-bold text-navy display-tight">도입은 3단계로 차분하게 진행합니다</h2>
-          </div>
-          <div class="grid md:grid-cols-3 gap-8">
-            <div>
-              <p data-i18n="ob1_s" class="text-xs font-semibold text-accent tabular-nums mb-1.5">1단계 · 1~3일</p>
-              <h3 data-i18n="ob1_t" class="text-base font-bold text-navy">현황 파악 및 기능 선택</h3>
-              <p data-i18n="ob1_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">지금 쓰시는 엑셀, 송장, 확인 흐름을 함께 보고 꼭 필요한 기능만 고릅니다.</p>
-            </div>
-            <div>
-              <p data-i18n="ob2_s" class="text-xs font-semibold text-accent tabular-nums mb-1.5">2단계 · 1주차</p>
-              <h3 data-i18n="ob2_t" class="text-base font-bold text-navy">권한 · 단가 세팅 및 연동</h3>
-              <p data-i18n="ob2_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">직급별 메뉴 권한과 거래처 계약 단가, 기존 프로그램 연동을 전담팀이 직접 맞춥니다.</p>
-            </div>
-            <div>
-              <p data-i18n="ob3_s" class="text-xs font-semibold text-accent tabular-nums mb-1.5">3단계 · 2~3주차</p>
-              <h3 data-i18n="ob3_t" class="text-base font-bold text-navy">실무 안내 및 현장 가동</h3>
-              <p data-i18n="ob3_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">현장 담당자가 바로 쓸 수 있게 1:1로 안내하고, 실사용 중 필요한 부분을 다듬습니다.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Operations & Security -->
-        <div class="pt-12 border-t border-slate-100 grid md:grid-cols-3 gap-8">
-          <div>
-            <p class="text-xs font-semibold text-accent mb-2">Cloud SaaS · GCP</p>
-            <h3 data-i18n="arch_1" class="text-base font-bold text-navy">Google Cloud 기반 무설치 운영</h3>
-            <p data-i18n="arch_1_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">별도 서버 없이 브라우저로 바로 시작합니다. 회사마다 데이터를 분리하고 전 구간 암호화해 보관합니다.</p>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-emerald-700 mb-2">Hybrid Local AI</p>
-            <h3 data-i18n="arch_2" class="text-base font-bold text-navy">사내망 격리 로컬 AI 옵션</h3>
-            <p data-i18n="arch_2_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">기밀 보안이 엄격한 제조·법조·의료 업종은 민감 데이터와 AI 모델을 사내 서버 안에서 독립 구동할 수 있습니다.</p>
-          </div>
-          <div>
-            <p class="text-xs font-semibold text-slate-500 mb-2">Open API</p>
-            <h3 data-i18n="arch_3" class="text-base font-bold text-navy">쓰던 프로그램과 유연한 연동</h3>
-            <p data-i18n="arch_3_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">내자리 하나로 통합해 쓰거나, 이미 사용 중인 회계·송장·전문 프로그램을 그대로 이어 붙여 사용합니다.</p>
-          </div>
-        </div>
-
-        <!-- Product Roadmap -->
-        <div class="pt-12 border-t border-slate-100">
-          <div class="mb-7">
-            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Roadmap</p>
-            <h2 data-i18n="rm_title" class="text-xl font-bold text-navy display-tight">내자리에서 이어지는 후속 계획</h2>
-          </div>
-          <div class="grid md:grid-cols-3 gap-6">
-            <div class="p-5 rounded-2xl bg-surface border border-slate-200/80">
-              <p class="text-xs font-semibold text-accent tabular-nums mb-1.5">2026.12 · v1.0</p>
-              <h3 data-i18n="rm1_t" class="text-[15px] font-bold text-navy">내자리(MyAiDeck) 출시</h3>
-              <p data-i18n="rm1_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">물류 현장 1호 실증을 시작으로 업종별 초기 1~3호 베타 기업과 함께 제품을 다듬습니다.</p>
-            </div>
-            <div class="p-5 rounded-2xl bg-white border border-slate-200/80">
-              <p class="text-xs font-semibold text-slate-400 tabular-nums mb-1.5">2027</p>
-              <h3 data-i18n="rm2_t" class="text-[15px] font-bold text-navy">업종별 특화 에디션</h3>
-              <p data-i18n="rm2_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">물류·유통에서 제조·법조·의료로 넓히며 업종별 전용 양식과 로컬 AI 보안팩을 제공합니다.</p>
-            </div>
-            <div class="p-5 rounded-2xl bg-white border border-slate-200/80">
-              <p class="text-xs font-semibold text-slate-400 mb-1.5">NEXT</p>
-              <h3 data-i18n="rm3_t" class="text-[15px] font-bold text-navy">맞춤형 AI 업무 지원</h3>
-              <p data-i18n="rm3_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">회사에 쌓인 업무 기록을 바탕으로 다음 작업을 미리 챙기고 실무 판단을 돕는 기능으로 넓혀갑니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Deployment Plans & Team -->
-      <div class="bg-surface border-t border-slate-200/70 py-14 sm:py-20">
-        <div class="max-w-5xl mx-auto px-5 sm:px-6 space-y-16">
-          <!-- Plans -->
-          <div>
-            <div class="mb-7">
-              <h2 data-i18n="pl_title" class="text-xl sm:text-2xl font-bold text-navy display-tight">도입 방식</h2>
-              <p data-i18n="pl_sub" class="text-sm text-slate-500 mt-1">원하시는 방식을 누르면 바로 도입 문의 창이 열립니다.</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-5">
-              <div class="rounded-2xl bg-white border border-slate-200/80 p-6 flex flex-col justify-between">
-                <div>
-                  <p data-i18n="pl1_b" class="text-xs font-semibold text-slate-500">Cloud SaaS</p>
-                  <h3 data-i18n="pl1_t" class="text-lg font-bold text-navy mt-1">구독 확장형</h3>
-                  <ul class="mt-4 space-y-2 text-sm text-slate-600">
-                    <li data-i18n="pl1_f1">· 초기 세팅 및 기존 데이터 이관 지원</li>
-                    <li data-i18n="pl1_f2">· 선택한 옵션 수량에 맞춰 월 구독</li>
-                    <li data-i18n="pl1_f3">· 중소기업 정부 AX·DX 바우처 연계 가능</li>
-                  </ul>
-                </div>
-                <button type="button" onclick="openInquiryModal('saas', this)" data-i18n="pl1_cta"
-                  class="mt-6 w-full py-2.5 rounded-full border border-slate-300 hover:border-navy text-navy text-sm font-medium transition-colors">
-                  구독형 문의
-                </button>
-              </div>
-
-              <div class="rounded-2xl bg-white border-2 border-navy p-6 flex flex-col justify-between shadow-soft">
-                <div>
-                  <p data-i18n="pl3_b" class="text-xs font-semibold text-accent">현재 모집 중 · 선착순</p>
-                  <h3 data-i18n="pl3_t" class="text-lg font-bold text-navy mt-1">초기 1~3호 베타 특가</h3>
-                  <ul class="mt-4 space-y-2 text-sm text-slate-600">
-                    <li data-i18n="pl3_f1">· 업종별 첫 1~3호 초기 도입·구독 특별 할인</li>
-                    <li data-i18n="pl3_f2">· 1:1 전담 온보딩 및 테크 데스크 우선 지원</li>
-                    <li data-i18n="pl3_f3">· 현장 요청 기능과 업종 옵션 우선 반영</li>
-                  </ul>
-                </div>
-                <button type="button" onclick="openInquiryModal('beta', this)" data-i18n="pl3_cta"
-                  class="mt-6 w-full py-2.5 rounded-full bg-navy hover:bg-navy-hover text-white text-sm font-medium transition-colors">
-                  베타 특가 신청
-                </button>
-              </div>
-
-              <div class="rounded-2xl bg-white border border-slate-200/80 p-6 flex flex-col justify-between">
-                <div>
-                  <p data-i18n="pl2_b" class="text-xs font-semibold text-slate-500">로컬 AI · 보안 강화</p>
-                  <h3 data-i18n="pl2_t" class="text-lg font-bold text-navy mt-1">일시불 라이선스형</h3>
-                  <ul class="mt-4 space-y-2 text-sm text-slate-600">
-                    <li data-i18n="pl2_f1">· 사내 서버 로컬 AI 격리 구동 패키지</li>
-                    <li data-i18n="pl2_f2">· 연간 업데이트 및 전담팀 기술지원</li>
-                    <li data-i18n="pl2_f3">· 표준 모듈 조합으로 1.5–3주 내 가동</li>
-                  </ul>
-                </div>
-                <button type="button" onclick="openInquiryModal('local', this)" data-i18n="pl2_cta"
-                  class="mt-6 w-full py-2.5 rounded-full border border-slate-300 hover:border-navy text-navy text-sm font-medium transition-colors">
-                  로컬 AI형 문의
-                </button>
-              </div>
-            </div>
-            <!-- Cloud / Voucher Notice + Product Brochure PDF Slot -->
-            <div class="mt-5 rounded-2xl bg-white border border-slate-200/80 px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div class="max-w-2xl">
-                <p data-i18n="vc_title" class="text-sm font-bold text-navy">Google Cloud 기반 운영 · 정부 AX·DX 바우처 지원</p>
-                <p data-i18n="vc_desc" class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                  Google for Startups Cloud Program과 중소기업 정부 AX·DX 바우처 연계를 통해 초기 도입 부담을 낮출 수 있습니다.
+        <section aria-label="내자리 제품 소개" class="product" id="product">
+          <div class="wrap">
+            <div class="product-intro">
+              <div>
+                <h2 data-en="How MyAiDeck works day to day">내자리는 이렇게 쓰입니다.</h2>
+                <p
+                  data-en="Try switching views, deck tabs, dark mode, or the PIN screen lock inside the interactive workspace.">
+                  실제 내자리 화면 구성을 그대로 옮긴 미리보기입니다. 탭, 다크 모드, PIN 잠금 배너를 눌러 직접
+                  살펴보세요.
                 </p>
               </div>
-              <div id="brochure-action-slot" class="shrink-0"></div>
-            </div>
-          </div>
-
-          <!-- Team & Leadership (Authentic Details, Calm Presentation) -->
-          <div class="pt-12 border-t border-slate-200/70 space-y-8">
-            <div class="max-w-3xl">
-              <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Team</p>
-              <h2 data-i18n="team_title" class="text-xl font-bold text-navy display-tight">현장을 아는 기획과 20년+ 설계 경험이 함께 만듭니다</h2>
-              <p data-i18n="ceo_story" class="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-                중소기업 실무 기획으로 시작해 교육·유통 현장을 직접 운영하고, 여러 기업의 업무 시스템을 기획하며 겪은 불편을 풀기 위해 주식회사 네자리컴퍼니를 세웠습니다. 화려한 이름보다 현장에서 묵묵히 일하는 회사들과 나란히 가는 든든한 기술 파트너를 지향합니다.
-              </p>
-              <p class="mt-3 text-sm">
-                <strong data-i18n="ceo_name" class="text-navy">윤희정</strong>
-                <span data-i18n="ceo_role" class="text-xs text-slate-500 ml-1.5">대표이사 · Product Lead</span>
-              </p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-              <div class="rounded-2xl bg-white border border-slate-200/80 p-5">
-                <p class="text-xs font-semibold text-slate-400 mb-1.5">Architecture</p>
-                <h3 data-i18n="tm1_t" class="text-[15px] font-bold text-navy">20년+ 경력 시니어 아키텍트</h3>
-                <p data-i18n="tm1_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">장기 운영 시스템 설계 경험을 바탕으로 코어 구조, DB 보안, Google Cloud·로컬 AI 배포를 총괄합니다.</p>
-              </div>
-              <div class="rounded-2xl bg-white border border-slate-200/80 p-5">
-                <p class="text-xs font-semibold text-slate-400 mb-1.5">Engineering</p>
-                <h3 data-i18n="tm2_t" class="text-[15px] font-bold text-navy">자체 개발팀</h3>
-                <p data-i18n="tm2_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">외주에 맡기지 않고 직관적인 화면, 선택형 업무 모듈, 외부 API 연동과 경량 AI 기능을 직접 만듭니다.</p>
-              </div>
-              <div class="rounded-2xl bg-white border border-slate-200/80 p-5">
-                <p class="text-xs font-semibold text-slate-400 mb-1.5">Support Cell</p>
-                <h3 data-i18n="tm3_t" class="text-[15px] font-bold text-navy">전담 테크 데스크 (150개사 4인 1조)</h3>
-                <p data-i18n="tm3_d" class="text-sm text-slate-500 mt-1.5 leading-relaxed">개발자 출신 경력보유 여성 인재를 중심으로 데스크 1·팀장 1·개발자 2명 체제로 고객이 늘어도 안정적으로 지원합니다.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 2: FAQ (Completely Independent Page) -->
-    <section id="page-faq" data-page="faq" class="page-view hidden flex-1 py-14 sm:py-20 bg-white animate-fade">
-      <div class="max-w-3xl mx-auto px-5 sm:px-6">
-        <div class="mb-10">
-          <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">FAQ</p>
-          <h1 data-i18n="faq_title" class="text-2xl sm:text-[1.85rem] font-bold text-navy display-tight">자주 묻는 질문</h1>
-          <p data-i18n="faq_sub" class="text-sm sm:text-[15px] text-slate-500 mt-2">
-            도입 전 대표님과 실무자분들이 가장 자주 물으시는 내용을 정리했습니다.
-          </p>
-        </div>
-
-        <div id="faq-accordion" class="divide-y divide-slate-200/80 border-y border-slate-200/80"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- CALM LIGHT FOOTER -->
-  <footer class="bg-white text-slate-500 py-8 border-t border-slate-200/80 text-xs mt-auto">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="flex items-center gap-3 flex-wrap">
-          <svg class="h-4 w-auto text-navy" fill="currentColor" role="img" aria-label="4zahri"><use href="#ci-4zahri-wordmark"></use></svg>
-          <span data-i18n="ft_corp" class="text-navy font-semibold">주식회사 네자리컴퍼니</span>
-          <span data-i18n="ft_ceo" class="text-slate-500">대표 윤희정</span>
-        </div>
-        <p class="text-slate-400">
-          <span data-i18n="ft_addr">서울 서초구 방배로 141 4F</span> ·
-          <span data-i18n="ft_reg">사업자등록번호 434-81-04265</span> ·
-          <a href="mailto:admin@4zahri.com" class="text-slate-600 hover:text-navy underline">admin@4zahri.com</a>
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-4 text-slate-500">
-        <button type="button" onclick="openLegalModal('privacy', this)" data-i18n="ft_privacy" class="hover:text-navy">개인정보처리방침</button>
-        <button type="button" onclick="openLegalModal('terms', this)" data-i18n="ft_terms" class="hover:text-navy">이용약관</button>
-        <button type="button" onclick="openLegalModal('emailRefusal', this)" data-i18n="ft_email_refusal" class="hover:text-navy">이메일무단수집거부</button>
-        <span class="text-slate-300">© 2026 4zahri</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- INQUIRY MODAL (z-50) -->
-  <div id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle"
-    onclick="if(event.target === this) closeInquiryModal()"
-    class="hidden fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl animate-fade max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100">
-        <div>
-          <h2 id="inquiryModalTitle" data-i18n="fm_title" class="text-lg font-bold text-navy">도입 상담 · 베타 신청</h2>
-          <p data-i18n="fm_sub" class="text-xs sm:text-sm text-slate-500 mt-1">간단한 내용만 남겨주셔도 확인 후 1영업일 이내에 회신드리겠습니다.</p>
-        </div>
-        <button type="button" onclick="closeInquiryModal()" class="text-slate-400 hover:text-navy w-8 h-8 rounded-lg flex items-center justify-center shrink-0" aria-label="닫기">✕</button>
-      </div>
-
-      <form id="corporateInquiryForm" onsubmit="submitCorporateForm(event)" class="space-y-4" novalidate>
-        <div class="grid sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="f-company" data-i18n="lbl_company" class="block text-xs font-semibold text-slate-600 mb-1.5">회사명 *</label>
-            <input id="f-company" name="company" type="text" required autocomplete="organization"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-navy focus:border-navy transition-colors" />
-            <p id="err-company" class="hidden mt-1 text-xs text-rose-600"></p>
-          </div>
-          <div>
-            <label for="f-name" data-i18n="lbl_name" class="block text-xs font-semibold text-slate-600 mb-1.5">담당자 성함 *</label>
-            <input id="f-name" name="name" type="text" required autocomplete="name"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-navy focus:border-navy transition-colors" />
-            <p id="err-name" class="hidden mt-1 text-xs text-rose-600"></p>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="f-contact" data-i18n="lbl_contact" class="block text-xs font-semibold text-slate-600 mb-1.5">이메일 또는 전화번호 *</label>
-            <input id="f-contact" name="contact" type="text" required autocomplete="email"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-navy focus:border-navy transition-colors" />
-            <p id="err-contact" class="hidden mt-1 text-xs text-rose-600"></p>
-          </div>
-          <div>
-            <label for="f-industry" data-i18n="lbl_industry" class="block text-xs font-semibold text-slate-600 mb-1.5">업종</label>
-            <select id="f-industry" name="industry"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-navy bg-white focus:border-navy transition-colors"></select>
-          </div>
-        </div>
-
-        <div>
-          <label for="f-plan" data-i18n="lbl_plan" class="block text-xs font-semibold text-slate-600 mb-1.5">관심 도입 방식</label>
-          <select id="f-plan" name="plan" required
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-navy bg-white focus:border-navy transition-colors"></select>
-        </div>
-
-        <div>
-          <label for="f-message" data-i18n="lbl_message" class="block text-xs font-semibold text-slate-600 mb-1.5">문의 내용 (선택)</label>
-          <textarea id="f-message" name="message" rows="2"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-navy focus:border-navy transition-colors"></textarea>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-          <div>
-            <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
-              <input id="f-consent" type="checkbox" required class="w-4 h-4 rounded border-slate-300" />
-              <span>
-                <span data-i18n="fm_consent">개인정보 수집·이용 동의</span>
-                <button type="button" onclick="openLegalModal('privacy', this)" data-i18n="fm_consent_view" class="ml-1 font-semibold text-navy underline">보기</button>
+              <span aria-hidden="true" class="four-mark">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
               </span>
-            </label>
-            <p id="err-consent" class="hidden mt-1 text-xs text-rose-600"></p>
-          </div>
+            </div>
 
-          <button id="formSubmitBtn" type="submit" data-i18n="fm_submit"
-            class="px-6 py-2.5 rounded-full bg-navy hover:bg-navy-hover disabled:opacity-60 text-white text-sm font-medium transition-colors shrink-0">
-            상담 신청하기
-          </button>
-        </div>
+            <div class="preview-outer">
+              <div class="preview-tabs-bar">
+                <div aria-label="제품 기능 예시" class="tabs" role="tablist">
+                  <button
+                    aria-controls="panel0"
+                    aria-selected="true"
+                    class="tab"
+                    id="tab0"
+                    role="tab"
+                    tabindex="0"
+                    type="button">
+                    <span data-en="Desk">내자리 데스크</span>
+                  </button>
+                  <button
+                    aria-controls="panel1"
+                    aria-selected="false"
+                    class="tab"
+                    id="tab1"
+                    role="tab"
+                    tabindex="-1"
+                    type="button">
+                    <span data-en="Coffee &amp; SoTalk">커피 · 소톡</span>
+                  </button>
+                  <button
+                    aria-controls="panel2"
+                    aria-selected="false"
+                    class="tab"
+                    id="tab2"
+                    role="tab"
+                    tabindex="-1"
+                    type="button">
+                    <span data-en="AI &amp; Billing">AI · 정산 검수</span>
+                  </button>
+                  <button
+                    aria-controls="panel3"
+                    aria-selected="false"
+                    class="tab"
+                    id="tab3"
+                    role="tab"
+                    tabindex="-1"
+                    type="button">
+                    <span data-en="Security &amp; AI">보안 · AI 설정</span>
+                  </button>
+                </div>
+                <span class="demo-label" data-en="Interactive preview · Sample data">
+                  화면 미리보기 · 가상 데이터
+                </span>
+              </div>
 
-        <div id="formConfirmationCard" class="hidden p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-950 text-sm animate-fade space-y-3">
-          <div>
-            <p id="formConfTitle" class="font-semibold text-emerald-900"></p>
-            <p id="formConfBody" class="mt-1 text-xs text-emerald-800"></p>
+              <!-- Authentic MyAiDeck Shell -->
+              <div class="mad-app" id="madApp">
+                <!-- 1. Real 40px Top App Header -->
+                <div class="mad-hdr">
+                  <div class="mad-hdr-left">
+                    <button
+                      aria-expanded="false"
+                      aria-label="좌측 서랍 토글"
+                      class="mad-icon-btn"
+                      id="madDrawerToggle"
+                      title="좌측 서랍 열기"
+                      type="button">
+                      <svg viewBox="0 0 24 24">
+                        <rect height="18" rx="2" width="18" x="3" y="3" />
+                        <path d="M9 3v18" />
+                      </svg>
+                    </button>
+                    <button class="mad-brand-btn" data-demo-target="0" type="button">
+                      <span aria-hidden="true" class="mad-brand-dot">내</span>
+                      <span data-en="MyAiDeck">내자리</span>
+                    </button>
+                  </div>
+                  <button
+                    aria-label="PIN 화면 잠금 미리보기"
+                    class="mad-lock-banner"
+                    id="madLockTrigger"
+                    title="클릭해 4자리 PIN 화면 잠금 미리보기"
+                    type="button">
+                    <span class="mad-lock-banner-txt">
+                      <span aria-hidden="true" class="mad-lock-banner-pill">
+                        <svg viewBox="0 0 24 24">
+                          <rect height="11" rx="2" width="18" x="3" y="11" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                      </span>
+                      <span data-en="Click to lock screen (4-digit PIN)">
+                        클릭하면 즉시 화면 잠금 (4자리 PIN)
+                      </span>
+                    </span>
+                  </button>
+                  <div class="mad-hdr-right">
+                    <button
+                      aria-label="라이트·다크 테마 전환"
+                      class="mad-icon-btn"
+                      id="madThemeToggle"
+                      title="테마 전환 (라이트 / 다크)"
+                      type="button">
+                      <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+                    </button>
+                    <button
+                      aria-label="알림 보기"
+                      class="mad-icon-btn"
+                      data-demo-target="1"
+                      title="미확인 알림 3건"
+                      type="button">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                      </svg>
+                      <span class="mad-notif-dot">3</span>
+                    </button>
+                    <button
+                      aria-label="보안 및 AI 설정 열기"
+                      class="mad-icon-btn"
+                      data-demo-target="3"
+                      title="보안 · AI 설정"
+                      type="button">
+                      <svg viewBox="0 0 24 24">
+                        <rect height="18" rx="2" width="18" x="3" y="3" />
+                        <path d="M15 3v18" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 2. Main Canvas + Collapsible Left Drawer + PIN Lock Overlay -->
+                <div class="mad-body-wrap">
+                  <aside aria-label="내자리 좌측 서랍 메뉴" class="mad-drawer" id="madLeftDrawer">
+                    <div class="mad-drawer-group" data-en="Workspace">워크스페이스</div>
+                    <button class="mad-drawer-btn is-current" data-demo-target="0" type="button">
+                      <svg viewBox="0 0 24 24">
+                        <rect height="14" rx="2" width="20" x="2" y="3" />
+                        <path d="M8 21h8M12 17v4" />
+                      </svg>
+                      <span data-en="Desk Home">데스크</span>
+                    </button>
+                    <button class="mad-drawer-btn" data-demo-target="1" type="button">
+                      <svg viewBox="0 0 24 24">
+                        <path
+                          d="M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                      </svg>
+                      <span data-en="Coffee · SoTalk">받은 커피함 · 소톡</span>
+                    </button>
+                    <div class="mad-drawer-group" data-en="Business Modules">업무 모듈</div>
+                    <button class="mad-drawer-btn" data-demo-target="2" type="button">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5" />
+                      </svg>
+                      <span data-en="Freight Billing Check">운송비 정산 검수</span>
+                    </button>
+                    <div class="mad-drawer-group" data-en="Admin &amp; System">관리자 · 시스템 설정</div>
+                    <button class="mad-drawer-btn" data-demo-target="3" type="button">
+                      <svg viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                      </svg>
+                      <span data-en="Security · AI Settings">보안 정책 · AI 설정</span>
+                    </button>
+                    <div class="mad-drawer-foot">
+                      <span data-en="Operations · Billing">운영·정산팀</span>
+                      <span data-en="Zoom 100%">배율 100%</span>
+                    </div>
+                  </aside>
+
+                  <!-- PIN Lock Screen Preview -->
+                  <div class="mad-lock-overlay" hidden="" id="madLockScreen">
+                    <div class="mad-lock-time">10:42</div>
+                    <div class="mad-lock-card">
+                      <strong style="color: #fff; font-size: 14px" data-en="Workspace locked">
+                        화면이 잠겨 있습니다
+                      </strong>
+                      <p>
+                        <span data-en="Active screens are cleared from view while locked.">
+                          잠금 중에는 업무 화면이 노출되지 않습니다.
+                        </span>
+                        <span data-en="Unlock with your 4-digit PIN or password.">
+                          4자리 PIN 또는 계정 비밀번호로 해제합니다.
+                        </span>
+                      </p>
+                      <div aria-hidden="true" class="mad-pin-dots">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                      </div>
+                      <button class="mad-unlock-btn" id="madUnlockBtn" type="button">
+                        <span data-en="Unlock preview">잠금 해제 (미리보기)</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- PANEL 0: REAL DESK (2-tier 6-col Deck Grid) -->
+                  <div aria-labelledby="tab0" class="mad-view" id="panel0" role="tabpanel" tabindex="0">
+                    <div class="mad-deck-grid">
+                      <!-- Top-Left Deck: SoTalk / Notice / Mail -->
+                      <div class="mad-deck-card">
+                        <div class="mad-deck-hdr">
+                          <div class="mad-deck-tabs" data-deck-group="comm">
+                            <button class="mad-deck-tab is-on" data-deck-tab="sotalk" type="button">
+                              <span data-en="SoTalk">소톡</span>
+                              <em>2</em>
+                            </button>
+                            <button class="mad-deck-tab" data-deck-tab="notice" type="button">
+                              <span data-en="Notice">전사피드</span>
+                              <em>1</em>
+                            </button>
+                            <button class="mad-deck-tab" data-deck-tab="mail" type="button">
+                              <span data-en="Mail">메일</span>
+                              <em>3</em>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="mad-deck-body" data-deck-pane="comm:sotalk">
+                          <div class="mad-feed-row is-accent">
+                            <div>
+                              <strong data-en="Operations · Freight rate check">
+                                운영팀 · A물류 12월 단가 확인 요청
+                              </strong>
+                              <small data-en="09:12 · Linked to schedule">09:12 · 일정 수락 연동</small>
+                            </div>
+                            <span class="mad-tag pri" data-en="SoTalk">소톡</span>
+                          </div>
+                          <div class="mad-feed-row">
+                            <div>
+                              <strong data-en="Warehouse · Afternoon dispatch updated">
+                                물류센터 · 오후 배차표 변경 공유
+                              </strong>
+                              <small data-en="08:50 · Quick memo">08:50 · 선택 보관 가능</small>
+                            </div>
+                            <span class="mad-tag ref" data-en="Read">확인</span>
+                          </div>
+                        </div>
+                        <div class="mad-deck-body" data-deck-pane="comm:notice" hidden="">
+                          <div class="mad-feed-row is-accent">
+                            <div>
+                              <strong data-en="December closing schedule notice">
+                                12월 연말 정산 마감 일정 안내
+                              </strong>
+                              <small data-en="Finance · 18 / 22 staff confirmed">
+                                경영지원팀 · 읽음 확인 18 / 22명
+                              </small>
+                            </div>
+                            <span class="mad-tag ok" data-en="Confirmed">읽음 완료</span>
+                          </div>
+                          <div class="mad-feed-row">
+                            <div>
+                              <strong data-en="Year-end holiday shift table">연말 휴무 및 당직 일정표</strong>
+                              <small data-en="All staff · Dec 10 – Dec 31">
+                                전사 대상 · 게시 12.10~12.31
+                              </small>
+                            </div>
+                            <span class="mad-tag info" data-en="Notice">공지</span>
+                          </div>
+                        </div>
+                        <div class="mad-deck-body" data-deck-pane="comm:mail" hidden="">
+                          <div class="mad-feed-row is-accent">
+                            <div>
+                              <strong data-en="A Logistics · December rate table">
+                                A물류 · 12월 운송 단가표 회신
+                              </strong>
+                              <small data-en="Google Workspace · Convert to Coffee">
+                                연동 조직 메일 · 커피 요청 전환
+                              </small>
+                            </div>
+                            <span class="mad-tag info" data-en="Mail">메일</span>
+                          </div>
+                          <div class="mad-feed-row">
+                            <div>
+                              <strong data-en="B Distribution · Tax invoice draft">
+                                B유통 · 11월 정산 세금계산서 확인
+                              </strong>
+                              <small data-en="Naver Works · 1 attachment">네이버웍스 연동 · 첨부 1건</small>
+                            </div>
+                            <span class="mad-tag ref" data-en="Synced">동기화</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Top-Right Deck: Coffee Inbox / Sent -->
+                      <div class="mad-deck-card">
+                        <div class="mad-deck-hdr">
+                          <div class="mad-deck-tabs" data-deck-group="coffee">
+                            <button class="mad-deck-tab is-on" data-deck-tab="inbox" type="button">
+                              <span data-en="Received Coffee">받은 커피</span>
+                              <em>3</em>
+                            </button>
+                            <button class="mad-deck-tab" data-deck-tab="sent" type="button">
+                              <span data-en="Sent Coffee">보낸 커피</span>
+                              <em>2</em>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="mad-deck-body" data-deck-pane="coffee:inbox">
+                          <div class="mad-feed-row is-accent">
+                            <div>
+                              <strong data-en="December freight rate verification">
+                                A물류 12월 운송 단가 확인
+                              </strong>
+                              <small data-en="REQ-2026-0412 · Due Dec 15 · From email">
+                                REQ-2026-0412 · 마감 12.15 · 메일 전환
+                              </small>
+                            </div>
+                            <span class="mad-tag caut" data-en="Received">접수</span>
+                          </div>
+                          <div class="mad-feed-row">
+                            <div>
+                              <strong data-en="B Distribution contract rate update">
+                                B유통 신규 단가 계약서 대조
+                              </strong>
+                              <small data-en="REQ-2026-0409 · Added to calendar">
+                                REQ-2026-0409 · 스마트 일정 편입
+                              </small>
+                            </div>
+                            <span class="mad-tag info" data-en="In progress">진행중</span>
+                          </div>
+                        </div>
+                        <div class="mad-deck-body" data-deck-pane="coffee:sent" hidden="">
+                          <div class="mad-feed-row is-accent">
+                            <div>
+                              <strong data-en="Requesting C Transport invoice copy">
+                                C운송 12월 청구서 원본 요청
+                              </strong>
+                              <small data-en="SNT-2026-0398 · Operations team">
+                                SNT-2026-0398 · 운영팀 담당
+                              </small>
+                            </div>
+                            <span class="mad-tag info" data-en="In progress">진행중</span>
+                          </div>
+                          <div class="mad-feed-row">
+                            <div>
+                              <strong data-en="November closing sign-off">11월 운송비 마감 최종 확인</strong>
+                              <small data-en="SNT-2026-0381 · Completed Dec 12">
+                                SNT-2026-0381 · 12.12 완료
+                              </small>
+                            </div>
+                            <span class="mad-tag ok" data-en="Done">완료</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Bottom Full-Width Deck: Smart Calendar 2:1 Split -->
+                      <div class="mad-deck-card span2">
+                        <div class="mad-cal-bar">
+                          <strong style="font-size: 12.5px" data-en="Smart Calendar · Dec 2026">
+                            스마트 일정 · 2026년 12월
+                          </strong>
+                          <div class="mad-cal-chips">
+                            <span class="mad-cal-chip" data-en="Coffee (3)">커피 (3)</span>
+                            <span class="mad-cal-chip" data-en="SoTalk (2)">소톡 (2)</span>
+                            <span class="mad-cal-chip" data-en="Team shared (5)">동료공유 (5명)</span>
+                            <span class="mad-cal-chip off" data-en="External (2)">외부 일정 (2)</span>
+                          </div>
+                        </div>
+                        <div class="mad-cal-split">
+                          <div class="mad-cal-grid" aria-hidden="true">
+                            <span class="mad-cal-dow" data-en="Su">일</span>
+                            <span class="mad-cal-dow" data-en="Mo">월</span>
+                            <span class="mad-cal-dow" data-en="Tu">화</span>
+                            <span class="mad-cal-dow" data-en="We">수</span>
+                            <span class="mad-cal-dow" data-en="Th">목</span>
+                            <span class="mad-cal-dow" data-en="Fr">금</span>
+                            <span class="mad-cal-dow" data-en="Sa">토</span>
+                            <span class="mad-cal-day">6</span>
+                            <span class="mad-cal-day">7</span>
+                            <span class="mad-cal-day">8</span>
+                            <span class="mad-cal-day has-ev">9</span>
+                            <span class="mad-cal-day">10</span>
+                            <span class="mad-cal-day">11</span>
+                            <span class="mad-cal-day is-today">12</span>
+                            <span class="mad-cal-day">13</span>
+                            <span class="mad-cal-day">14</span>
+                            <span class="mad-cal-day has-ev">15</span>
+                            <span class="mad-cal-day has-ev">16</span>
+                            <span class="mad-cal-day">17</span>
+                            <span class="mad-cal-day has-ev">18</span>
+                            <span class="mad-cal-day">19</span>
+                          </div>
+                          <div class="mad-agenda">
+                            <div class="mad-agenda-item">
+                              <div>
+                                <strong data-en="Logistics billing check">물류비 단가 마감 점검</strong>
+                                <small data-en="Linked from Coffee · Billing team">
+                                  커피 요청 편입 · 정산팀 공유
+                                </small>
+                              </div>
+                              <time>10:30</time>
+                            </div>
+                            <div class="mad-agenda-item">
+                              <div>
+                                <strong data-en="B Distribution rate meeting">B유통 단가 협의 미팅</strong>
+                                <small data-en="Synced with external calendar">외부 캘린더 동기화</small>
+                              </div>
+                              <time>14:00</time>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANEL 1: REAL COFFEE INBOX & SOTALK -->
+                  <div
+                    aria-labelledby="tab1"
+                    class="mad-view"
+                    hidden=""
+                    id="panel1"
+                    role="tabpanel"
+                    tabindex="0">
+                    <div class="mad-page-hdr">
+                      <div class="mad-page-hdr-l">
+                        <div class="mad-page-title">
+                          <svg viewBox="0 0 24 24">
+                            <path
+                              d="M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                          </svg>
+                          <span data-en="Coffee Inbox">받은 커피함</span>
+                        </div>
+                        <div class="mad-hdr-pills">
+                          <span class="mad-hdr-pill is-on" data-en="Received (3)">받은 커피 (3)</span>
+                          <span class="mad-hdr-pill" data-en="Sent (2)">보낸 커피 (2)</span>
+                          <span class="mad-hdr-pill" data-en="SoTalk (4)">소톡 (4)</span>
+                        </div>
+                      </div>
+                      <div class="mad-page-hdr-r">
+                        <span class="mad-btn-sm pri" data-en="+ Send Coffee">+ 커피 보내기</span>
+                        <span class="mad-btn-sm" data-en="Pending only">미처리만 보기</span>
+                      </div>
+                    </div>
+                    <div class="mad-search-bar">
+                      <span class="mad-search-fake">
+                        <svg viewBox="0 0 24 24">
+                          <circle cx="11" cy="11" r="8" />
+                          <path d="m21 21-4.3-4.3" />
+                        </svg>
+                        <span data-en="Search title, requester, assignee or ID...">
+                          제목, 내용, 발신자, 담당자, 식별번호 검색...
+                        </span>
+                      </span>
+                      <div style="display: flex; gap: 5px; flex-wrap: wrap">
+                        <span class="mad-tag ref" data-en="Status: All">상태: 전체</span>
+                        <span class="mad-tag ref" data-en="Period: 7 days">기간: 최근 7일</span>
+                      </div>
+                    </div>
+                    <div class="mad-coffee-card">
+                      <div class="mad-coffee-top">
+                        <div>
+                          <strong
+                            style="font-size: 13px"
+                            data-en="REQ-2026-0412 · Verify A Logistics December rate">
+                            REQ-2026-0412 · A물류 12월 운송 단가 확인 부탁드립니다
+                          </strong>
+                        </div>
+                        <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                          <span class="mad-tag info" data-en="From email">메일에서 전환</span>
+                          <span class="mad-tag pri" data-en="In Smart Calendar">스마트 일정 편입</span>
+                        </div>
+                      </div>
+                      <div class="mad-coffee-steps">
+                        <div class="mad-step-row">
+                          <time>09:10</time>
+                          <div>
+                            <strong data-en="Rate mismatch found in attached sheet.">
+                              첨부 단가표와 계약 기준에 300원 차이가 있어 확인 요청합니다.
+                            </strong>
+                            <small data-en="Billing → Operations · Linked org email attached">
+                              정산 담당 → 운영 담당 · 연동 조직 메일 원문 연결
+                            </small>
+                          </div>
+                          <span class="mad-tag caut" data-en="Received">접수</span>
+                        </div>
+                        <div class="mad-step-row">
+                          <time>10:25</time>
+                          <div>
+                            <strong data-en="Contract confirmed. Updating by noon.">
+                              계약서 확인했습니다. 오전 중 단가 수정 후 회신드리겠습니다.
+                            </strong>
+                            <small data-en="Operations · Comment + added to Smart Calendar">
+                              운영 담당 · 댓글 및 리마인더 등록
+                            </small>
+                          </div>
+                          <span class="mad-tag info" data-en="In progress">진행중</span>
+                        </div>
+                        <div class="mad-step-row">
+                          <time>10:40</time>
+                          <div>
+                            <strong data-en="Corrected rate applied and verified.">
+                              수정 단가 반영 및 정산 내역 재확인 마쳤습니다.
+                            </strong>
+                            <small data-en="Billing · Saved in handover record">
+                              정산 담당 · 인수인계 이력 보존
+                            </small>
+                          </div>
+                          <span class="mad-tag ok" data-en="Completed">완료</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANEL 2: REAL BILLING MODULE + FLOATING COMMAND STUDIO POPOVER -->
+                  <div
+                    aria-labelledby="tab2"
+                    class="mad-view"
+                    hidden=""
+                    id="panel2"
+                    role="tabpanel"
+                    tabindex="0">
+                    <div class="mad-page-hdr">
+                      <div class="mad-page-hdr-l">
+                        <div class="mad-page-title">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5" />
+                          </svg>
+                          <span data-en="December Freight Billing Check">12월 운송비 정산 검수</span>
+                        </div>
+                        <span class="mad-tag ref" data-en="Logistics module example">
+                          물류·유통 업무 모듈 예시
+                        </span>
+                      </div>
+                      <div class="mad-page-hdr-r">
+                        <span class="mad-tag caut" data-en="1 mismatch found">1건 단가 차이 감지</span>
+                        <span class="mad-btn-sm" data-en="Export XLSX">엑셀 내보내기</span>
+                      </div>
+                    </div>
+                    <div class="mad-table">
+                      <div class="mad-tr th">
+                        <span data-en="Partner">거래처</span>
+                        <span data-en="Contract (KRW)">계약 단가</span>
+                        <span data-en="Entered (KRW)">입력 단가</span>
+                        <span data-en="Status">검수 상태</span>
+                      </div>
+                      <div class="mad-tr is-alert">
+                        <strong data-en="A Logistics">A물류</strong>
+                        <span>3,500</span>
+                        <span>3,800 (+300)</span>
+                        <div>
+                          <span class="mad-tag caut" data-en="Needs review">확인 필요</span>
+                        </div>
+                      </div>
+                      <div class="mad-tr">
+                        <strong data-en="B Distribution">B유통</strong>
+                        <span>4,200</span>
+                        <span>4,200</span>
+                        <div><span class="mad-tag ok" data-en="Match">일치</span></div>
+                      </div>
+                      <div class="mad-tr">
+                        <strong data-en="C Transport">C운송</strong>
+                        <span>2,900</span>
+                        <span>2,900</span>
+                        <div><span class="mad-tag ok" data-en="Match">일치</span></div>
+                      </div>
+                    </div>
+                    <div class="mad-studio">
+                      <div class="mad-studio-hdr">
+                        <span data-en="Floating Command &amp; AI Studio">전체 명령어 및 AI 스튜디오</span>
+                        <div style="display: flex; gap: 5px; flex-wrap: wrap">
+                          <span class="mad-tag pri" data-en="Built-in local AI · E5">내장 경량 AI · E5</span>
+                          <span class="mad-tag ok" data-en="Grounding ON">Grounding ON</span>
+                        </div>
+                      </div>
+                      <div class="mad-studio-rules">
+                        <span class="mad-tag pri" data-en="Quick rules · No LLM call">
+                          명령어 모음 · 즉시 실행
+                        </span>
+                        <span class="mad-rule-chip" data-en="Today's processed requests">
+                          오늘 처리한 요청
+                        </span>
+                        <span class="mad-rule-chip" data-en="Unread SoTalk summary">미확인 소톡 요약</span>
+                        <span class="mad-rule-chip" data-en="Flagged rate mismatches">
+                          단가 차이 항목만 보기
+                        </span>
+                      </div>
+                      <div class="mad-approve-bar">
+                        <span class="mad-tag pri" data-en="User approval required">실행 전 승인</span>
+                        <div
+                          class="mad-approve-cmd"
+                          data-en="Draft Coffee check request for A Logistics (+KRW 300)">
+                          A물류(+300원) 확인 요청 커피 초안 작성 · 담당자 승인 대기
+                        </div>
+                        <button class="mad-btn-sm ok" id="madApproveBtn" type="button">
+                          <span data-en="Approve &amp; run">승인 실행</span>
+                        </button>
+                      </div>
+                      <div class="mad-approve-toast" hidden="" id="madApproveToast">
+                        <span data-en="Approved · Draft REQ-2026-0412 created within your permissions.">
+                          담당자 승인 완료 · 권한 범위 내에서 REQ-2026-0412 초안을 생성했습니다.
+                        </span>
+                        <button class="mad-btn-sm" id="madApproveReset" type="button">
+                          <span data-en="Reset">되돌리기</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANEL 3: REAL SECURITY & SYSTEM AI SETTINGS -->
+                  <div
+                    aria-labelledby="tab3"
+                    class="mad-view"
+                    hidden=""
+                    id="panel3"
+                    role="tabpanel"
+                    tabindex="0">
+                    <div class="mad-page-hdr">
+                      <div class="mad-page-hdr-l">
+                        <div class="mad-page-title">
+                          <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                          </svg>
+                          <span data-en="Security &amp; System AI Settings">보안 정책 · 시스템 AI 설정</span>
+                        </div>
+                      </div>
+                      <div class="mad-page-hdr-r">
+                        <span class="mad-tag ok" data-en="Company isolated">회사별 데이터 격리</span>
+                      </div>
+                    </div>
+                    <div class="mad-set-grid">
+                      <div class="mad-card">
+                        <div class="mad-card-hdr">
+                          <span data-en="Monthly AI Usage Budget">월간 AI 사용 예산</span>
+                          <span class="mad-tag pri">17%</span>
+                        </div>
+                        <div class="mad-budget-stats">
+                          <div class="mad-stat-box">
+                            <span data-en="Monthly tokens">이번 달 사용량</span>
+                            <strong>128,400</strong>
+                          </div>
+                          <div class="mad-stat-box">
+                            <span data-en="Estimated cost">누적 비용</span>
+                            <strong class="pri">$42.00</strong>
+                          </div>
+                          <div class="mad-stat-box">
+                            <span data-en="Monthly limit">월간 한도</span>
+                            <strong>$250.00</strong>
+                          </div>
+                        </div>
+                        <div class="mad-bar-track"><div class="mad-bar-fill"></div></div>
+                        <div style="display: flex; gap: 5px; flex-wrap: wrap">
+                          <span class="mad-tag ok" data-en="Browser AI (Default)">내장 경량 AI</span>
+                          <span class="mad-tag pri">Gemini 2.5 Pro</span>
+                          <span class="mad-tag ref" data-en="Local Ollama">로컬 Ollama</span>
+                        </div>
+                      </div>
+                      <div class="mad-card">
+                        <div class="mad-card-hdr">
+                          <span data-en="Access &amp; Session Controls">보안 · 접속 통제</span>
+                        </div>
+                        <div class="mad-switch-list">
+                          <div class="mad-switch-row">
+                            <div>
+                              <strong data-en="Company IP allowlist">사내 허용 IP 대역 제한</strong>
+                              <small data-en="Only registered office IPs allowed">
+                                등록된 사무실 IP 대역만 접속 허용
+                              </small>
+                            </div>
+                            <span aria-hidden="true" class="mad-switch"></span>
+                          </div>
+                          <div class="mad-switch-row">
+                            <div>
+                              <strong data-en="2FA (OTP) &amp; 4-digit PIN lock">
+                                2단계 인증(OTP) · PIN 잠금
+                              </strong>
+                              <small data-en="Forced initial password change included">
+                                최초 비밀번호 변경 및 접근 감사 로그
+                              </small>
+                            </div>
+                            <span aria-hidden="true" class="mad-switch"></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mad-card span2" style="padding: 0; overflow: hidden">
+                        <div class="mad-role-tr th">
+                          <span data-en="Role group">역할 그룹</span>
+                          <span data-en="Allowed menus">허용 메뉴 범위</span>
+                          <span data-en="Control">접근 조건</span>
+                        </div>
+                        <div class="mad-role-tr">
+                          <strong data-en="General staff">일반 임직원</strong>
+                          <span data-en="Desk · Coffee · SoTalk · Assigned modules">
+                            데스크 · 커피 · 소톡 · 담당 업무 모듈
+                          </span>
+                          <span class="mad-tag ok" data-en="Granular permissions">메뉴별 세부 권한</span>
+                        </div>
+                        <div class="mad-role-tr">
+                          <strong data-en="External partner">외부 협력사</strong>
+                          <span data-en="Designated partner menus only">
+                            지정 협업 메뉴만 열람 (내부 설정 차단)
+                          </span>
+                          <span class="mad-tag caut" data-en="Approved key required">승인 인증키 필수</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Real 40px Bottom Multitasking & Floating Command Dock -->
+                <div class="mad-dock">
+                  <div class="mad-dock-seat">
+                    <button
+                      aria-label="내자리 좌측 서랍 열기"
+                      class="mad-icon-btn"
+                      id="madSeatBtn"
+                      title="내자리 메뉴 · 설정"
+                      type="button">
+                      <svg viewBox="0 0 24 24">
+                        <rect height="14" rx="2" width="20" x="2" y="3" />
+                        <path d="M8 21h8M12 17v4M9 10l2 2 4-4" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="mad-dock-cmd-pill">
+                    <span aria-hidden="true" class="mad-dock-cmd-icon"></span>
+                    <input
+                      aria-label="명령어 입력 미리보기"
+                      class="mad-dock-cmd-input"
+                      id="madDockInput"
+                      placeholder="명령어 또는 업무 내용을 입력하세요..."
+                      readonly=""
+                      type="text"
+                      value="오늘 받은 긴급 요청 보여줘" />
+                  </div>
+                  <div aria-label="열린 업무 창" class="mad-dock-wins">
+                    <button class="mad-win-chip is-on" data-demo-target="0" type="button">
+                      <i aria-hidden="true"></i>
+                      <span data-en="Desk">데스크</span>
+                    </button>
+                    <button class="mad-win-chip" data-demo-target="1" type="button">
+                      <i aria-hidden="true"></i>
+                      <span data-en="Coffee">커피함</span>
+                    </button>
+                    <button class="mad-win-chip" data-demo-target="2" type="button">
+                      <i aria-hidden="true"></i>
+                      <span data-en="Billing">정산 검수</span>
+                    </button>
+                    <button class="mad-win-chip" data-demo-target="3" type="button">
+                      <i aria-hidden="true"></i>
+                      <span data-en="Security">보안·AI</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-caption">
+                <p
+                  id="demoCaptionText"
+                  data-en="Arrange widgets in a 2-tier grid, open multiple task windows in the bottom dock, and run quick commands from the center bar.">
+                  2단 그리드로 내 업무 위젯을 배치하고, 하단 도크에서 여러 업무 창과 명령어 창을 오가며
+                  일합니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="situations">
+              <h2 data-en="Does this sound familiar?">혹시 이렇게 일하고 계신가요?</h2>
+              <div class="comparison">
+                <div aria-hidden="true" class="compare-head">
+                  <span data-en="How work happens now">지금의 업무</span>
+                  <span></span>
+                  <span data-en="In MyAiDeck">내자리에서는</span>
+                </div>
+                <div class="compare-row">
+                  <p data-en="Scrolling back through chat to find last month's request.">
+                    지난달 요청 내용을 메신저 대화방에서 한참 거슬러 찾습니다.
+                  </p>
+                  <span aria-hidden="true" class="compare-arrow">→</span>
+                  <p data-en="Requests, comments and completion records stay organized in Coffee.">
+                    받은 커피·보낸 커피에 접수부터 완료, 댓글과 일정까지 업무별로 남습니다.
+                  </p>
+                </div>
+                <div class="compare-row">
+                  <p data-en="Switching back and forth between email, calendar, notices and spreadsheets.">
+                    메일, 캘린더, 사내 공지, 엑셀 창을 수시로 바꿔 가며 일합니다.
+                  </p>
+                  <span aria-hidden="true" class="compare-arrow">→</span>
+                  <p data-en="Handle email, schedules, SoTalk and multiple task windows in one Desk.">
+                    내자리 데스크 한 화면에서 메일·일정·소톡·업무 창을 동시에 열어 처리합니다.
+                  </p>
+                </div>
+                <div class="compare-row">
+                  <p data-en="Comparing partner rates by hand in spreadsheets every closing week.">
+                    매달 마감 때마다 엑셀에서 거래처 단가와 미처리 건을 눈으로 대조합니다.
+                  </p>
+                  <span aria-hidden="true" class="compare-arrow">→</span>
+                  <p data-en="Review flagged differences and run quick rules before closing.">
+                    전용 업무 모듈과 명령어 창으로 단가 차이와 미처리 건을 마감 전에 먼저 확인합니다.
+                  </p>
+                </div>
+                <div class="compare-row">
+                  <p data-en="Work stalls when a colleague is out, and unlocked screens feel risky.">
+                    담당자가 휴가를 가거나 자리를 비우면 업무가 멈추고 화면 보안도 신경 쓰입니다.
+                  </p>
+                  <span aria-hidden="true" class="compare-arrow">→</span>
+                  <p data-en="PIN screen lock protects your desk while shared records keep work moving.">
+                    4자리 PIN 화면 잠금으로 자리를 비워도 화면을 지키고, 남은 기록으로 동료가 바로
+                    이어받습니다.
+                  </p>
+                </div>
+              </div>
+              <div class="features">
+                <article class="feature">
+                  <p class="num">01</p>
+                  <h3 data-en="Core workspace plus custom modules">기본 워크스페이스 + 맞춤 업무 모듈</h3>
+                  <p
+                    data-en="Start with Desk, Coffee, SoTalk, Smart Calendar and external mail, then plug in company-specific modules such as billing, orders or inventory.">
+                    데스크·커피·소톡·전사피드·스마트 일정·외부 웹메일을 기본으로 쓰고, 정산·발주·재고처럼
+                    회사마다 다른 업무는 독립 모듈로 붙입니다.
+                  </p>
+                </article>
+                <article class="feature">
+                  <p class="num">02</p>
+                  <h3 data-en="Flexible AI under your control">필요에 맞춰 고르는 AI와 예산 관리</h3>
+                  <p
+                    data-en="Use built-in browser AI and quick rule commands with zero external calls, or connect Gemini, GPT, Claude, HyperCLOVA X or local Ollama under a monthly budget cap.">
+                    브라우저 내장 경량 AI와 정형 명령어를 기본으로 쓰고, 필요할 때만
+                    Gemini·GPT·Claude·HyperCLOVA X나 사내 로컬 AI(Ollama)를 월간 한도 안에서 연결합니다.
+                  </p>
+                </article>
+                <article class="feature">
+                  <p class="num">03</p>
+                  <h3 data-en="Clean separation for staff and partners">
+                    내부 직원부터 외부 협력사까지 권한 분리
+                  </h3>
+                  <p
+                    data-en="Set permissions by department, role or user, and let external partners access only approved menus using managed access keys.">
+                    부서·역할·개인별 메뉴 권한을 세밀하게 나누고, 외부 거래처 담당자에게는 승인된 인증키로
+                    지정 메뉴만 열어 안전하게 협업합니다.
+                  </p>
+                </article>
+              </div>
+            </div>
           </div>
-          <div id="formFallbackActions" class="hidden flex flex-wrap gap-2">
-            <a id="formMailtoLink" href="#"
-              class="px-4 py-2 rounded-full bg-navy hover:bg-navy-hover text-white text-xs font-medium transition-colors">
-              <span data-i18n="fm_open_mail">이메일 앱으로 바로 보내기</span>
+        </section>
+
+        <section class="section warm" id="adoption">
+          <div class="wrap">
+            <div class="section-intro">
+              <h2 data-en="Start from the way you work today.">지금 일하는 방식에서 시작합니다.</h2>
+              <p
+                data-en="You do not have to overhaul every process at once. We look at the tools you already use and set up only what you need first.">
+                처음부터 모든 업무를 한꺼번에 바꿀 필요는 없습니다. 지금 쓰는 프로그램과 가장 번거로운
+                업무부터 살펴봅니다.
+              </p>
+            </div>
+            <div class="steps">
+              <article class="step">
+                <p class="num">01</p>
+                <h3 data-en="Review your current tools">현재 업무와 도구 확인</h3>
+                <p
+                  data-en="Look over your spreadsheets, work email (Google, M365, Naver Works, IMAP), accounting tools and approval flow.">
+                  사용 중인 엑셀 양식, 업무용 메일(Google Workspace·Microsoft 365·네이버웍스·IMAP), 회계·송장
+                  프로그램과 요청·확인 흐름을 함께 정리합니다.
+                </p>
+              </article>
+              <article class="step">
+                <p class="num">02</p>
+                <h3 data-en="Configure workspace &amp; modules">회사 환경 · 권한 · 모듈 구성</h3>
+                <p
+                  data-en="Set up your isolated company space, org chart, menu permissions, business modules and AI connection scope.">
+                  회사 전용 데이터 공간과 조직도, 부서·역할별 메뉴 권한, 필요한 업무 모듈과 AI 연결
+                  방식(클라우드 또는 사내 로컬 AI)을 설정합니다.
+                </p>
+              </article>
+              <article class="step">
+                <p class="num">03</p>
+                <h3 data-en="Staff onboarding &amp; adjustment">실무 안내 및 현장 조정</h3>
+                <p
+                  data-en="Guide staff through login security, desk layouts and quick commands, then fine-tune screens from real feedback.">
+                  초기 계정 보안 설정과 데스크 배치, 자주 쓰는 명령어를 실무자에게 안내하고, 직접 써보면서
+                  필요한 부분을 다듬습니다.
+                </p>
+              </article>
+            </div>
+            <p class="small" style="margin-top: 24px">
+              <span
+                data-en="Core workspace setup typically takes 1.5–3 weeks; custom business modules or external integrations adjust the timeline.">
+                기본 워크스페이스 중심 도입은 보통 1.5~3주 정도 걸리며, 맞춤 업무 모듈 개발이나 외부 프로그램
+                연동 범위에 따라 일정이 달라집니다.
+              </span>
+            </p>
+          </div>
+        </section>
+
+        <section class="section" id="plans">
+          <div class="wrap">
+            <div class="section-intro">
+              <h2 data-en="Deployment options">도입 방식</h2>
+              <p
+                data-en="Choose a browser-based subscription or an on-premises installation on your own server.">
+                별도 서버 없이 쓰는 구독형과 사내 서버에서 독립 운영하는 설치형이 있습니다.
+              </p>
+            </div>
+            <div class="plan-grid">
+              <article class="plan">
+                <p class="small" data-en="Browser-based">별도 서버 없이 브라우저에서 이용</p>
+                <h3 data-en="Subscription">구독형</h3>
+                <p data-en="Run MyAiDeck in your web browser without managing server infrastructure.">
+                  서버를 따로 두지 않고 웹 브라우저로 바로 접속해 쓰는 방식입니다.
+                </p>
+                <ul>
+                  <li data-en="Company-isolated workspace and monthly plan by selected features">
+                    회사별 데이터 격리 환경 · 선택 기능 기준 월 구독
+                  </li>
+                  <li data-en="Initial setup, Excel (XLSX/CSV) migration and mail/calendar sync">
+                    초기 환경 설정, 엑셀(XLSX/CSV) 자료 이관 및 메일·일정 연동
+                  </li>
+                </ul>
+                <button class="btn" data-inquiry="saas" type="button">
+                  <span data-en="Subscription inquiry">구독형 문의</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </article>
+              <article class="plan">
+                <p class="small" data-en="On-premises · Local AI">사내 서버 · 로컬 AI 운영</p>
+                <h3 data-en="On-premises">설치형</h3>
+                <p
+                  data-en="Operate independently on your own server to match internal security requirements.">
+                  사내 서버나 전용 인프라에 직접 구축해 독립 운영하는 라이선스 방식입니다.
+                </p>
+                <ul>
+                  <li data-en="Built for internal networks with optional local AI (Ollama) and browser AI">
+                    사내 보안 정책에 맞춘 구성 · 사내 로컬 AI(Ollama) 운영 가능
+                  </li>
+                  <li data-en="Package-based updates and technical support agreement">
+                    패키지 기반 버전 업데이트 및 기술지원 계약
+                  </li>
+                </ul>
+                <button class="btn" data-inquiry="local" type="button">
+                  <span data-en="On-premises inquiry">설치형 문의</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </article>
+            </div>
+            <div class="cost-guide">
+              <h3 data-en="What goes into pricing?">비용은 어떻게 정해지나요?</h3>
+              <dl>
+                <div>
+                  <dt data-en="Usage">이용료</dt>
+                  <dd
+                    data-en="Monthly subscription by selected options, or license for on-premises deployment">
+                    구독형은 선택 기능과 사용 규모 기준 월 구독, 설치형은 구축·라이선스 기준
+                  </dd>
+                </div>
+                <div>
+                  <dt data-en="Initial setup">초기 설정</dt>
+                  <dd data-en="Org and permission setup, spreadsheet migration, and mail/calendar linking">
+                    조직·권한 세팅, 기존 엑셀 자료 이관 및 업무 메일·캘린더 연동 범위
+                  </dd>
+                </div>
+                <div>
+                  <dt data-en="Custom work">맞춤 개발</dt>
+                  <dd
+                    data-en="Company-specific modules (billing, orders, inventory) or external ERP/accounting integrations">
+                    회사 전용 업무 모듈 추가나 외부 회계·송장·ERP 연동이 필요한 경우
+                  </dd>
+                </div>
+              </dl>
+              <p
+                class="small"
+                data-en="External AI APIs can be capped with a monthly budget limit inside System AI Settings. Exact quotes are shared after reviewing your scope.">
+                외부 AI(API)를 연결하는 경우 시스템 AI 설정에서 월간 사용 한도를 직접 정해 과금을 통제할 수
+                있습니다. 정확한 견적은 필요한 범위를 확인한 뒤 안내해 드립니다.
+              </p>
+            </div>
+            <div class="pilot">
+              <div>
+                <h3 data-en="Early pilot program">초기 실증 참여 기업 안내</h3>
+                <p
+                  data-en="We are working with SMEs in logistics, distribution and repeat-billing workflows as early pilot partners. Reach out for terms and setup support.">
+                  물류·유통 분야를 포함해 반복 정산과 요청 업무가 많은 중소기업을 대상으로 초기 실증 참여
+                  기업을 찾고 있습니다. 참여 조건과 초기 설정 지원 범위는 편하게 문의해 주세요.
+                </p>
+              </div>
+              <button class="textlink" data-inquiry="beta" type="button">
+                <span data-en="Ask about the pilot">실증 참여 문의</span>
+                ↗
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="trust">
+          <div class="wrap">
+            <h2 class="trust-heading" data-en="Built for practical security and continuity">
+              도입 전에 확인할 사항
+            </h2>
+            <div class="trust-grid">
+              <div>
+                <h3 data-en="Data isolation &amp; access control">데이터 격리와 접근 통제</h3>
+                <p
+                  data-en="Each company's data is isolated, with granular menu permissions by role and department, IP allowlists, TOTP 2FA, 4-digit PIN screen lock and audit logs.">
+                  회사별 데이터 격리와 업무 모듈별 분리 구조를 적용했습니다. 역할·부서·사용자별 메뉴
+                  권한(접근·읽기·쓰기·삭제·다운로드), 허용 IP 대역 제한, 2단계 인증(OTP), 4자리 PIN 화면
+                  잠금과 접근 로그를 기본 제공합니다.
+                </p>
+              </div>
+              <div>
+                <h3 data-en="Safe AI execution &amp; cost caps">안전한 AI 실행과 비용 관리</h3>
+                <p
+                  data-en="Built-in browser AI and rule commands run without sending data outside. AI actions stay within the user's own permissions, require approval before running, and respect monthly budget caps.">
+                  브라우저 내장 경량 AI와 정형 명령어는 외부로 데이터를 보내지 않고 실행됩니다. AI가 동작할
+                  때도 담당자 권한 범위 안에서만 작동하며, 실행 전 사용자 승인을 거치고 월간 예산 한도로
+                  비용을 관리합니다.
+                </p>
+              </div>
+              <div>
+                <h3 data-en="Works with existing tools">기존 업무 도구와의 연결</h3>
+                <p
+                  data-en="Connect Google Workspace, Microsoft 365, Naver Works or standard IMAP/CalDAV email and calendars, convert emails into Coffee tasks, and exchange Excel (XLSX/CSV) data.">
+                  Google Workspace, Microsoft 365, 네이버웍스, 표준 IMAP/CalDAV 메일·일정을 연동하고, 받은
+                  메일을 바로 커피 요청으로 넘길 수 있습니다. 엑셀(XLSX/CSV) 가져오기·내보내기와 외부 프로그램
+                  연동도 함께 검토합니다.
+                </p>
+              </div>
+            </div>
+            <a class="textlink" href="#faq" style="margin-top: 18px">
+              <span data-en="Read frequently asked questions">자주 묻는 질문 보기</span>
+              →
             </a>
-            <button type="button" onclick="copyLastInquirySummary()"
-              class="px-4 py-2 rounded-full bg-white border border-slate-300 hover:border-navy text-navy text-xs font-medium transition-colors">
-              <span data-i18n="fm_copy_summary">내용 복사하기</span>
+          </div>
+        </section>
+
+        <section class="section warm" id="about">
+          <div class="wrap about">
+            <div>
+              <p class="eyebrow" data-en="4zahri company Inc.">주식회사 네자리컴퍼니</p>
+              <h2 data-en="Software shaped by real office work">현장에서 시작한 업무 소프트웨어</h2>
+            </div>
+            <div>
+              <p
+                data-en="MyAiDeck started from years of running operations in education and distribution and planning practical workflows for small businesses. We wanted to cut down the back-and-forth across spreadsheets and chat so people can focus on their actual work.">
+                교육과 유통 현장에서 직접 실무를 운영하고, 중소기업에 맞는 업무 흐름을 설계해 온 경험에서
+                내자리를 시작했습니다. 엑셀 파일과 메신저를 오가며 확인하느라 정작 중요한 일에 집중하지 못하는
+                문제를 줄이고 싶었습니다.
+              </p>
+              <p
+                data-en="Our architect and in-house engineering team design and build the platform so small companies can start safely without an IT department and add modules as they grow.">
+                전산팀을 따로 두기 어려운 회사도 안전하게 쓰고, 회사가 커지면 필요한 기능만 차곡차곡 붙일 수
+                있도록 자체 아키텍트와 개발팀이 직접 설계하고 만들고 있습니다.
+              </p>
+              <p class="byline" data-en="Heejung Yun · CEO">윤희정 · 대표이사</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="end">
+          <div class="wrap">
+            <div>
+              <h2 data-en="Would MyAiDeck fit your team?">우리 회사에도 맞을까요?</h2>
+              <p
+                data-en="Start by telling us which email, spreadsheets or tools you use — or where work gets stuck.">
+                지금 쓰고 있는 메일·엑셀·업무 프로그램이나 가장 번거로운 작업부터 편하게 들려주세요.
+              </p>
+            </div>
+            <div class="end-actions">
+              <button class="btn" data-inquiry="general" type="button">
+                <span data-en="Contact us">도입 문의</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button class="textlink" data-overview="" type="button">
+                <span data-en="Product summary">제품 소개 요약</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="faq-page" hidden="" id="faqPage">
+        <div class="wrap narrow">
+          <a class="textlink" href="#home">
+            ←
+            <span data-en="Back to home">홈으로</span>
+          </a>
+          <div class="section-intro" style="margin-top: 20px">
+            <h1 data-en="Frequently asked questions">자주 묻는 질문</h1>
+            <p data-en="Practical answers to questions teams ask before adopting MyAiDeck.">
+              도입 전에 자주 물어보시는 내용을 정리했습니다.
+            </p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>
+                <span data-en="Can we adopt MyAiDeck without dedicated IT staff?">
+                  전산 담당자가 없어도 도입할 수 있나요?
+                </span>
+              </summary>
+              <p
+                data-en="Yes. The subscription version runs in a web browser with no desktop installation. We work with your team on initial org setup, menu permissions, email linking and staff onboarding.">
+                네. 구독형은 별도 프로그램 설치 없이 웹 브라우저에서 바로 씁니다. 초기 조직도·권한 설정, 메일
+                연동, 직원 사용 안내는 도입 과정에서 함께 진행합니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="Can we keep our existing email, spreadsheets or accounting tools?">
+                  지금 쓰는 메일이나 엑셀, 회계 프로그램을 계속 쓸 수 있나요?
+                </span>
+              </summary>
+              <p
+                data-en="You do not need to replace everything at once. Google Workspace, Microsoft 365, Naver Works and standard IMAP/CalDAV email and calendars connect directly, and emails can be turned into Coffee requests. Excel (XLSX/CSV) import/export is built in, and accounting or shipping integrations are scoped to your existing software.">
+                기존 도구를 한꺼번에 바꿀 필요는 없습니다. Google Workspace, Microsoft 365, 네이버웍스, 표준
+                IMAP/CalDAV 메일과 캘린더는 바로 연결할 수 있고, 받은 메일을 업무 요청(커피)으로 전환해 처리할
+                수 있습니다. 엑셀(XLSX/CSV) 가져오기·내보내기를 기본 지원하며, 기존 회계·송장 프로그램 연동은
+                사용 중인 환경을 확인한 뒤 범위를 정합니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="Is company data sent to external AI models or used for training?">
+                  AI에 회사 자료를 넘겨도 괜찮나요? 학습에 쓰이지 않나요?
+                </span>
+              </summary>
+              <p
+                data-en="Your company chooses how AI runs. Basic semantic search and quick rule commands use a built-in browser model and rule engine without sending text outside. For strict environments, on-premises deployment supports local AI (Ollama) with no external transmission. When connecting cloud APIs such as Gemini, GPT or Claude, we configure enterprise non-training API policies and monthly usage caps.">
+                내자리는 AI 사용 방식을 회사가 직접 고를 수 있습니다. 기본 검색·추천과 정형 명령어는 브라우저
+                내장 경량 AI와 규칙 엔진으로 동작해 외부로 데이터를 보내지 않습니다. 사내 보안 기준이 높다면
+                외부 통신 없는 설치형과 로컬 AI(Ollama)로 운영할 수 있고, Gemini·GPT·Claude 등 외부 API를
+                연결하는 경우에도 기업용 API 미학습 정책과 월간 사용 한도를 기준으로 구성합니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="What if AI flags something incorrectly or tries to run an action?">
+                  AI가 잘못 판단하거나 임의로 업무를 실행하면 어떡하나요?
+                </span>
+              </summary>
+              <p
+                data-en="AI can never act outside the delegating user's actual permissions, and requires explicit user approval before executing actions. In billing checks, AI highlights differences between contract and entered rates so staff can inspect the source record and make the final call.">
+                AI는 담당자가 가진 권한 범위를 넘어서 동작할 수 없도록 설계되어 있으며, 실제 실행이나 반영
+                전에는 반드시 사용자의 확인·승인을 거칩니다. 정산 검수에서도 계약 단가와 입력값의 차이를 먼저
+                짚어주고, 최종 확인과 반영은 담당자가 원본 자료를 보고 결정합니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="What security controls are included?">
+                  보안 기능은 어떤 것들이 들어 있나요?
+                </span>
+              </summary>
+              <p
+                data-en="Company-level data isolation, granular menu permissions (access, read, write, delete, download) by role, department or user, forced initial password change, TOTP 2FA, IP allowlists, concurrent login controls and access audit logs are built in. Staff can also lock their screen instantly with a 4-digit PIN when stepping away.">
+                회사별 데이터 격리를 기본으로, 역할·부서·사용자별 메뉴 세부
+                권한(접근·읽기·쓰기·삭제·다운로드), 최초 로그인 비밀번호 변경, 2단계 인증(OTP), 사내 허용 IP
+                대역 제한, 동시 로그인 통제, 접근 감사 로그를 지원합니다. 자리를 비울 때는 4자리 PIN 화면
+                잠금으로 작업 화면을 즉시 가릴 수 있습니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="Can external partners or vendors collaborate inside MyAiDeck?">
+                  외부 거래처나 협력사 담당자도 함께 쓸 수 있나요?
+                </span>
+              </summary>
+              <p
+                data-en="Yes. External partner accounts are separated from internal staff and require an admin-approved access key. They only see explicitly allowed menus and are blocked from internal settings and admin screens.">
+                네. 내부 직원과 별도로 외부 사용자 계정을 두고, 관리자가 승인한 인증키로만 접속하게 할 수
+                있습니다. 외부 계정에는 허용된 메뉴만 열리며 내부 설정이나 관리 화면에는 접근할 수 없습니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="How is pricing determined?">도입 비용은 어떻게 정해지나요?</span>
+              </summary>
+              <p
+                data-en="Subscriptions are priced monthly by selected features and scale; on-premises deployments use a setup and license agreement. We prepare an individual quote after confirming setup, data migration, custom modules and integrations.">
+                구독형은 선택 기능과 사용 규모에 따른 월 구독 방식이며, 설치형은 사내 서버 구축 및 라이선스
+                계약 방식입니다. 초기 설정, 기존 자료 이관, 맞춤 업무 모듈 개발이나 외부 연동 범위를 확인한 뒤
+                개별 견적을 드립니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="How long does adoption take?">도입에는 얼마나 걸리나요?</span>
+              </summary>
+              <p
+                data-en="Standard setup centered on the core workspace typically takes 1.5–3 weeks. Adding custom business modules or external system integrations adjusts the schedule.">
+                기본 워크스페이스 중심 도입은 보통 1.5~3주 정도를 기준으로 잡습니다. 기존 자료 정리, 맞춤 업무
+                모듈 추가, 외부 프로그램 연동 범위에 따라 실제 일정은 달라집니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="Can we start small and add features later?">
+                  필요한 기능만 골라 쓰거나 나중에 추가할 수 있나요?
+                </span>
+              </summary>
+              <p
+                data-en="Yes. Start with only the core menus you need (Desk, Coffee, SoTalk, Smart Calendar, External Mail), and plug in company-specific business modules later without rebuilding the workspace.">
+                네. 데스크·커피·소톡·스마트 일정·외부 웹메일 같은 기본 기능에서 필요한 항목만 열어 시작할 수
+                있고, 이후 정산·발주·재고처럼 회사에 필요한 업무는 독립 모듈 형태로 덧붙일 수 있습니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="Can we inquire about early pilots or government support programs?">
+                  초기 실증 참여나 정부 지원 사업 연계도 가능한가요?
+                </span>
+              </summary>
+              <p
+                data-en="We share pilot participation terms and setup support details during consultation. Government voucher or support programs are checked against the active notice and eligibility criteria.">
+                실증 참여 조건과 초기 설정 지원 범위는 상담 시 안내해 드립니다. 바우처 등 정부 지원 사업은
+                해당 시기의 공고와 신청 자격에 맞춰 가능 여부를 함께 확인합니다.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span data-en="Can I review product information without leaving my contact details?">
+                  제품 소개 자료를 먼저 볼 수 있나요?
+                </span>
+              </summary>
+              <p
+                data-en="Yes. Open the product summary below right away, and use your browser's print dialog to save it as a PDF for internal review. If you need deeper technical or module materials, email us anytime.">
+                별도 연락처를 남기지 않고도 아래 '제품 소개 요약'에서 핵심 내용을 바로 확인하실 수 있습니다.
+                브라우저 인쇄 기능으로 PDF 저장도 가능하며, 더 자세한 자료가 필요하면 이메일로 요청해 주세요.
+              </p>
+            </details>
+          </div>
+          <div class="actions faq-end">
+            <button class="btn primary" data-inquiry="general" type="button">
+              <span data-en="Contact us">도입 문의</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button class="textlink" data-overview="" type="button">
+              <span data-en="Product summary">제품 소개 요약</span>
+              ↗
             </button>
           </div>
         </div>
-      </form>
+      </section>
+    </main>
 
-      <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-        <span class="flex items-center gap-2">
-          <a href="mailto:admin@4zahri.com" class="font-semibold text-navy underline underline-offset-2">admin@4zahri.com</a>
-          <button type="button" onclick="copyOfficialEmail()" data-i18n="hq_copy"
-            class="px-2 py-0.5 rounded-full border border-slate-200 hover:border-navy text-slate-500 transition-colors">복사</button>
-        </span>
-        <span data-i18n="hq_hours">평일 09:30 ~ 18:30 (주말·공휴일 제외)</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- LEGAL MODAL (z-[60]) -->
-  <div id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle"
-    onclick="if(event.target === this) closeLegalModal()"
-    class="hidden fixed inset-0 z-[60] bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade max-h-[80vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-        <h3 id="legalModalTitle" class="text-base font-bold text-navy"></h3>
-        <button type="button" onclick="closeLegalModal()" class="text-slate-400 hover:text-navy w-8 h-8 rounded-lg flex items-center justify-center" aria-label="닫기">✕</button>
-      </div>
-      <div id="legalModalBody" class="text-sm text-slate-600 leading-relaxed space-y-3 mb-6"></div>
-      <div class="flex justify-end">
-        <button id="legalModalCloseBtn" type="button" onclick="closeLegalModal()" data-i18n="modal_close"
-          class="px-5 py-2 rounded-full bg-navy text-white text-sm font-medium">확인</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div id="floatingToast" role="status" aria-live="polite"
-    class="hidden fixed bottom-5 right-5 z-[70] max-w-xs bg-navy text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm flex items-center gap-2.5 animate-fade">
-    <span class="text-emerald-400 font-bold">✓</span>
-    <p id="floatingToastText"></p>
-  </div>
-
-  <script>
-    // [운영자 설정 영역] — 파일이 준비되면 경로만 입력해 주세요.
-    const INQUIRY_ENDPOINT = '';         // Formspree 또는 Apps Script 웹앱 URL
-    const BROCHURE_PDF_URL = '';         // 예: './assets/4zahri-myaideck-brochure.pdf'
-    const PRODUCT_SCREENSHOTS = [        // 슬라이드 추가/삭제 가능, src에 16:9 이미지 경로 입력
-      {
-        src: '',                         // 예: './assets/screen-01-workspace.png'
-        urlBar: 'app.4zahri.com/myaideck/workspace',
-        title: { kr: '권한별 업무 화면', en: 'Role-Based Workspace' },
-        caption: { kr: '직급과 담당 업무에 맞춰 필요한 메뉴만 정돈되어 표시됩니다.', en: 'Only the menus and records relevant to each role appear.' },
-        kind: 'workspace'
-      },
-      {
-        src: '',                         // 예: './assets/screen-02-billing.png'
-        urlBar: 'app.4zahri.com/myaideck/billing',
-        title: { kr: '거래처 단가 · AI 정산 검수', en: 'Partner Rates & AI Billing Check' },
-        caption: { kr: '계약 단가와 청구 내역을 마감 전에 대조해 누락과 오차를 미리 찾습니다.', en: 'Matches invoices against stored partner rates before closing to catch mistakes early.' },
-        kind: 'billing'
-      },
-      {
-        src: '',                         // 예: './assets/screen-03-coffee.png'
-        urlBar: 'app.4zahri.com/myaideck/coffee',
-        title: { kr: '요청 · 확인 ‘커피(가칭)’ & 인수인계 기록', en: '“Coffee” Sign-Offs & Handover Log' },
-        caption: { kr: '잡담 없이 정중한 요청과 확인 기록이 처리 순서와 함께 차곡차곡 남습니다.', en: 'Polite requests and clear sign-offs stay linked to each step for smooth handovers.' },
-        kind: 'coffee'
-      }
-    ];
-    const VALID_PAGES = ['home', 'faq'];
-
-    const state = {
-      lang: 'kr',
-      activePage: 'home',
-      activeSlide: 0,
-      touchStartX: null,
-      openFaqIndex: 0,
-      inquiryModalOpen: false,
-      lastInquiryTrigger: null,
-      openLegalType: null,
-      lastLegalTrigger: null,
-      lastInquirySummary: '',
-      toastTimer: null
-    };
-
-    const i18n = {
-      kr: {
-        page_title: '주식회사 네자리컴퍼니 (4zahri) | 경량 AI 업무 시스템 내자리(MyAiDeck)',
-        hdr_corp: '(주)네자리컴퍼니',
-        nav_home: '홈', nav_faq: 'FAQ', nav_cta: '도입 문의',
-
-        hero_eyebrow: '주식회사 네자리컴퍼니 · 내자리(MyAiDeck)',
-        hero_headline: '내 일에 자부심을 더하고,<br />우리 회사의 기준을 세우는<br />경량 AI 업무 시스템',
-        hero_subcopy: '전산 인력이 따로 없어도 바로 켜서 쓸 수 있습니다. 엑셀과 메신저를 오가며 반복하던 업무와 확인 기록이 그대로 회사의 인수인계 자료로 남습니다.',
-        hero_cta: '초기 1~3호 베타 · 도입 문의',
-
-        pil_1_t: '필요한 기능만 골라 쓰는 구조',
-        pil_1_d: '여러 프로그램에 흩어진 업무를 한곳에 모으고, 쓰던 회계·송장 프로그램은 표준 API로 이어 붙입니다.',
-        pil_2_t: '담당자가 바뀌어도 남는 기준',
-        pil_2_d: '숫자 결과뿐 아니라 처리 순서와 확인 기록이 함께 쌓여, 사람이 바뀌어도 업무가 끊기지 않습니다.',
-        pil_3_t: '부담 없이 시작하는 AI 검수',
-        pil_3_d: '일상 업무부터 차근차근 정리하면서, 놓치기 쉬운 단가 누락과 정산 오차는 AI가 마감 전에 먼저 짚어줍니다.',
-
-        sol_title: '대표 솔루션, 내자리(MyAiDeck)',
-        sol_sub: '각자의 업무 자리에 꼭 필요한 메뉴와 요청·확인, 정산 검수를 하나로 담았습니다.',
-        sol_badge: 'v1.0 · 2026년 12월 출시 및 물류 실증',
-
-        shot_prev: '이전 화면',
-        shot_next: '다음 화면',
-        shot_ready_tag: '화면 준비 중',
-        shot_nav_1: '권한별 업무 메뉴',
-        shot_nav_2: '거래처 · 계약 단가',
-        shot_nav_3: '정산 · 마감 검수',
-        shot_main_t: '일상 업무 목록',
-        shot_bill_t: '계약 단가 · 청구 대조',
-        shot_bill_badge: 'AI 검수',
-        shot_side_t: '요청 · 확인 ‘커피’',
-        shot_hist_t: '처리 순서 · 인수인계 기록',
-        shot_placeholder_note: '실제 제품 스크린샷이 준비되면 이 영역에 표시됩니다.',
-
-        f1_t: '기본 메뉴 + 선택 옵션 & 직무 권한 분리',
-        f1_d: '공통 업무 메뉴를 기본으로 두고 회사에 필요한 기능만 옵션으로 추가합니다. 직급과 담당 업무에 따라 각자 열람할 수 있는 범위를 세밀하게 나눕니다.',
-        f2_t: '결과와 업무 절차를 함께 보관',
-        f2_d: '정산 금액 같은 결과값뿐 아니라 어떤 순서와 기준으로 확인했는지 차곡차곡 남습니다. 담당자가 자리를 비우거나 바뀔 때 바로 꺼내 보는 실무 가이드가 됩니다.',
-        f3_t: '요청·확인 기능 ‘커피(가칭)’',
-        f3_d: '잡담이 섞이는 메신저 대신 정중한 요청과 명확한 확인 기록만 남기는 전달 기능입니다. ‘노크’, ‘체크’ 등 회사 분위기에 맞는 이름으로 바꿀 수 있습니다.',
-        f4_t: '경량 AI 검수 & 기존 프로그램 연동',
-        f4_d: '쌓인 거래처 단가와 업무 기록을 기준으로 반복 입력을 돕고 정산 오차를 마감 전에 찾아냅니다. 내자리 하나로 쓰거나 기존 회계·송장 프로그램과 API로 연결해 씁니다.',
-
-        kpi1_l: '반복 업무 단축', kpi2_l: '정산 오류 감소', kpi3_l: '인수인계 기간 단축', kpi4_v: '1.5–3주', kpi4_l: '표준 도입 기간*',
-        kpi_note: '* v1.0 작업 단계 축소 기준 초기 실증 목표치이며, 현장 베타를 통해 계속 검증·보완합니다.',
-
-        ob_title: '도입은 3단계로 차분하게 진행합니다',
-        ob1_s: '1단계 · 1~3일', ob1_t: '현황 파악 및 기능 선택', ob1_d: '지금 쓰시는 엑셀, 송장, 확인 흐름을 함께 보고 꼭 필요한 기능만 고릅니다.',
-        ob2_s: '2단계 · 1주차', ob2_t: '권한 · 단가 세팅 및 연동', ob2_d: '직급별 메뉴 권한과 거래처 계약 단가, 기존 프로그램 연동을 전담팀이 직접 맞춥니다.',
-        ob3_s: '3단계 · 2~3주차', ob3_t: '실무 안내 및 현장 가동', ob3_d: '현장 담당자가 바로 쓸 수 있게 1:1로 안내하고, 실사용 중 필요한 부분을 다듬습니다.',
-
-        arch_1: 'Google Cloud 기반 무설치 운영',
-        arch_1_d: '별도 서버 없이 브라우저로 바로 시작합니다. 회사마다 데이터를 분리하고 전 구간 암호화해 보관합니다.',
-        arch_2: '사내망 격리 로컬 AI 옵션',
-        arch_2_d: '기밀 보안이 엄격한 제조·법조·의료 업종은 민감 데이터와 AI 모델을 사내 서버 안에서 독립 구동할 수 있습니다.',
-        arch_3: '쓰던 프로그램과 유연한 연동',
-        arch_3_d: '내자리 하나로 통합해 쓰거나, 이미 사용 중인 회계·송장·전문 프로그램을 그대로 이어 붙여 사용합니다.',
-
-        rm_title: '내자리에서 이어지는 후속 계획',
-        rm1_t: '내자리(MyAiDeck) 출시',
-        rm1_d: '물류 현장 1호 실증을 시작으로 업종별 초기 1~3호 베타 기업과 함께 제품을 다듬습니다.',
-        rm2_t: '업종별 특화 에디션',
-        rm2_d: '물류·유통에서 제조·법조·의료로 넓히며 업종별 전용 양식과 로컬 AI 보안팩을 제공합니다.',
-        rm3_t: '맞춤형 AI 업무 지원',
-        rm3_d: '회사에 쌓인 업무 기록을 바탕으로 다음 작업을 미리 챙기고 실무 판단을 돕는 기능으로 넓혀갑니다.',
-
-        pl_title: '도입 방식', pl_sub: '원하시는 방식을 누르면 바로 도입 문의 창이 열립니다.',
-        pl1_b: 'Cloud SaaS', pl1_t: '구독 확장형',
-        pl1_f1: '· 초기 세팅 및 기존 데이터 이관 지원',
-        pl1_f2: '· 선택한 옵션 수량에 맞춰 월 구독',
-        pl1_f3: '· 중소기업 정부 AX·DX 바우처 연계 가능',
-        pl1_cta: '구독형 문의',
-
-        pl3_b: '현재 모집 중 · 선착순', pl3_t: '초기 1~3호 베타 특가',
-        pl3_f1: '· 업종별 첫 1~3호 초기 도입·구독 특별 할인',
-        pl3_f2: '· 1:1 전담 온보딩 및 테크 데스크 우선 지원',
-        pl3_f3: '· 현장 요청 기능과 업종 옵션 우선 반영',
-        pl3_cta: '베타 특가 신청',
-
-        pl2_b: '로컬 AI · 보안 강화', pl2_t: '일시불 라이선스형',
-        pl2_f1: '· 사내 서버 로컬 AI 격리 구동 패키지',
-        pl2_f2: '· 연간 업데이트 및 전담팀 기술지원',
-        pl2_f3: '· 표준 모듈 조합으로 1.5–3주 내 가동',
-        pl2_cta: '로컬 AI형 문의',
-
-        vc_title: 'Google Cloud 기반 운영 · 정부 AX·DX 바우처 지원',
-        vc_desc: 'Google for Startups Cloud Program과 중소기업 정부 AX·DX 바우처 연계를 통해 초기 도입 부담을 낮출 수 있습니다.',
-        brochure_req: '제품 소개서(PDF) 요청',
-        brochure_dl: '제품 소개서(PDF) 다운로드 ↓',
-        brochure_prefill: '내자리(MyAiDeck) 제품 소개서(PDF) 전달 부탁드립니다.',
-
-        team_title: '현장을 아는 기획과 20년+ 설계 경험이 함께 만듭니다',
-        ceo_story: '중소기업 실무 기획으로 시작해 교육·유통 현장을 직접 운영하고, 여러 기업의 업무 시스템을 기획하며 겪은 불편을 풀기 위해 주식회사 네자리컴퍼니를 세웠습니다. 화려한 이름보다 현장에서 묵묵히 일하는 회사들과 나란히 가는 든든한 기술 파트너를 지향합니다.',
-        ceo_name: '윤희정', ceo_role: '대표이사 · Product Lead',
-        tm1_t: '20년+ 경력 시니어 아키텍트',
-        tm1_d: '장기 운영 시스템 설계 경험을 바탕으로 코어 구조, DB 보안, Google Cloud·로컬 AI 배포를 총괄합니다.',
-        tm2_t: '자체 개발팀',
-        tm2_d: '외주에 맡기지 않고 직관적인 화면, 선택형 업무 모듈, 외부 API 연동과 경량 AI 기능을 직접 만듭니다.',
-        tm3_t: '전담 테크 데스크 (150개사 4인 1조)',
-        tm3_d: '개발자 출신 경력보유 여성 인재를 중심으로 데스크 1·팀장 1·개발자 2명 체제로 고객이 늘어도 안정적으로 지원합니다.',
-
-        faq_title: '자주 묻는 질문',
-        faq_sub: '도입 전 대표님과 실무자분들이 가장 자주 물으시는 내용을 정리했습니다.',
-
-        fm_title: '도입 상담 · 베타 신청',
-        fm_sub: '간단한 내용만 남겨주셔도 확인 후 1영업일 이내에 회신드리겠습니다.',
-        hq_copy: '복사', hq_hours: '평일 09:30 ~ 18:30 (주말·공휴일 제외)',
-        lbl_company: '회사명 *', lbl_name: '담당자 성함 *', lbl_contact: '이메일 또는 전화번호 *', lbl_industry: '업종', lbl_plan: '관심 도입 방식', lbl_message: '문의 내용 (선택)',
-        fm_consent: '개인정보 수집·이용 동의', fm_consent_view: '보기', fm_submit: '상담 신청하기',
-        fm_open_mail: '이메일 앱으로 바로 보내기', fm_copy_summary: '내용 복사하기',
-
-        ft_corp: '주식회사 네자리컴퍼니', ft_ceo: '대표 윤희정', ft_addr: '서울 서초구 방배로 141 4F', ft_reg: '사업자등록번호 434-81-04265',
-        ft_privacy: '개인정보처리방침', ft_terms: '이용약관', ft_email_refusal: '이메일무단수집거부', modal_close: '확인'
-      },
-      en: {
-        page_title: '4zahri company Inc. | MyAiDeck — Lightweight AI Workspace',
-        hdr_corp: '4zahri company',
-        nav_home: 'Home', nav_faq: 'FAQ', nav_cta: 'Contact',
-
-        hero_eyebrow: '4zahri company Inc. · MyAiDeck',
-        hero_headline: 'A lightweight AI workspace<br />built to keep your company’s<br />standards intact',
-        hero_subcopy: 'No IT staff required. Replace repeated entries across spreadsheets and chat apps with one clean workspace where daily approvals turn into handover records.',
-        hero_cta: 'Early Beta · Contact Us',
-
-        pil_1_t: 'Start With Only What You Need',
-        pil_1_d: 'Bring scattered tools into one workspace and connect existing accounting or shipping software through Open API.',
-        pil_2_t: 'Records That Stay When People Change',
-        pil_2_d: 'Keep both numbers and the decision steps behind them so work continues smoothly through staff transitions.',
-        pil_3_t: 'Practical AI Checks Before Closing',
-        pil_3_d: 'Clean up daily operations at your pace while built-in AI catches missing contract rates and billing errors early.',
-
-        sol_title: 'Flagship Solution: MyAiDeck',
-        sol_sub: 'Role-based menus, trackable sign-offs, and pre-closing AI checks built into one calm workspace.',
-        sol_badge: 'v1.0 · Dec 2026 Launch & Logistics Pilot',
-
-        shot_prev: 'Previous slide',
-        shot_next: 'Next slide',
-        shot_ready_tag: 'Preview slot',
-        shot_nav_1: 'Role-Based Menus',
-        shot_nav_2: 'Partners & Rates',
-        shot_nav_3: 'Billing & Closing',
-        shot_main_t: 'Daily Workspace',
-        shot_bill_t: 'Rate vs. Invoice Check',
-        shot_bill_badge: 'AI Check',
-        shot_side_t: 'Request & Confirm “Coffee”',
-        shot_hist_t: 'Step-by-Step Handover Log',
-        shot_placeholder_note: 'Actual product screenshots will appear here once ready.',
-
-        f1_t: 'Core Menus + Optional Add-Ons & Role Permissions',
-        f1_d: 'Start with essential menus and add modules only as needed. Each role sees only the screens and data relevant to their work.',
-        f2_t: 'Work Data & Procedures Saved Together',
-        f2_d: 'Every confirmation sequence and exception note stays linked to the work record, forming a practical handover guide without extra documentation.',
-        f3_t: 'Focused Request & Confirm: “Coffee”',
-        f3_d: 'Skip noisy chat threads. Send polite requests and record clear sign-offs with encrypted files—and rename the label to fit your team culture.',
-        f4_t: 'Lightweight AI Review & Existing Tool Sync',
-        f4_d: 'Checks invoices against stored partner rates before closing to catch mistakes early. Use standalone or connect to existing accounting and shipping tools.',
-
-        kpi1_l: 'Less Routine Work', kpi2_l: 'Fewer Billing Errors', kpi3_l: 'Faster Handovers', kpi4_v: '1.5–3 Wks', kpi4_l: 'Typical Setup*',
-        kpi_note: '* Initial pilot targets based on manual steps removed in v1.0, validated continuously through field beta.',
-
-        ob_title: 'A Calm 3-Step Rollout',
-        ob1_s: 'Step 1 · Days 1–3', ob1_t: 'Review Workflow & Pick Modules', ob1_d: 'We review your current spreadsheets, invoices, and sign-off steps and pick only the modules you need.',
-        ob2_s: 'Step 2 · Week 1', ob2_t: 'Configure Roles, Rates & Sync', ob2_d: 'Our team configures role permissions, partner contract rates, and bridges to your existing tools.',
-        ob3_s: 'Step 3 · Weeks 2–3', ob3_t: '1:1 Onboarding & Go-Live', ob3_d: 'We walk your staff through daily use one-on-one and fine-tune details during live operation.',
-
-        arch_1: 'Browser-Ready on Google Cloud (GCP)',
-        arch_1_d: 'Start right in the browser with no server setup. Each company’s workspace is isolated and encrypted end to end.',
-        arch_2: 'On-Premise Local AI Option',
-        arch_2_d: 'Manufacturing, legal, and medical teams with strict policies can run sensitive data and AI models inside their own network.',
-        arch_3: 'Open API With Current Tools',
-        arch_3_d: 'Run MyAiDeck on its own or keep your current accounting, shipping, and spreadsheet workflows connected.',
-
-        rm_title: 'What Comes After v1.0',
-        rm1_t: 'MyAiDeck v1.0 Launch',
-        rm1_d: 'Starting with our logistics pilot, we refine v1.0 alongside our first 1–3 beta partners per industry.',
-        rm2_t: 'Industry Editions',
-        rm2_d: 'Expanding from logistics and distribution into manufacturing, legal, and medical editions with dedicated security packs.',
-        rm3_t: 'Tailored Operational AI',
-        rm3_d: 'Building practical AI assistance on top of your saved work records to suggest next steps and prevent routine misses.',
-
-        pl_title: 'Deployment Options', pl_sub: 'Select any option to open the consultation modal.',
-        pl1_b: 'Cloud SaaS', pl1_t: 'Flexible Subscription',
-        pl1_f1: '· Initial configuration and data migration included',
-        pl1_f2: '· Monthly plan scaled to the add-ons you choose',
-        pl1_f3: '· Eligible for Korean SME AX/DX government vouchers',
-        pl1_cta: 'Inquire Cloud SaaS',
-
-        pl3_b: 'Now Open · Limited', pl3_t: 'Early Beta (First 1–3 Firms)',
-        pl3_f1: '· Special partner discount on setup and subscription',
-        pl3_f2: '· 1:1 onboarding and priority Tech Desk support',
-        pl3_f3: '· Priority placement for your field feature requests',
-        pl3_cta: 'Apply for Beta',
-
-        pl2_b: 'Local AI · High Security', pl2_t: 'One-Time License',
-        pl2_f1: '· Isolated on-premise Local AI installation',
-        pl2_f2: '· Annual updates and dedicated cell engineering care',
-        pl2_f3: '· Standard modular rollout in 1.5–3 weeks',
-        pl2_cta: 'Inquire Local AI',
-
-        vc_title: 'Powered by Google Cloud · Government AX/DX Voucher Support',
-        vc_desc: 'Lower your initial setup cost through the Google for Startups Cloud Program and Korean SME AX/DX government vouchers.',
-        brochure_req: 'Request Brochure (PDF)',
-        brochure_dl: 'Download Brochure (PDF) ↓',
-        brochure_prefill: 'Please share the MyAiDeck product brochure (PDF).',
-
-        team_title: 'Built by field operators and 20+ year system architects',
-        ceo_story: 'Starting in SME operations planning, running education and distribution businesses firsthand, and designing internal software for multiple companies led to founding 4zahri. We aim to be a steady, practical technology partner for companies doing the real work every day.',
-        ceo_name: 'Heejung Yun', ceo_role: 'CEO · Product Lead',
-        tm1_t: '20+ Year Principal Architect',
-        tm1_d: 'Leads core architecture, database security, and Google Cloud / on-premise Local AI deployment.',
-        tm2_t: 'In-House Engineering Team',
-        tm2_d: 'Zero outsourcing—our own engineers build the UI, modular add-ons, API bridges, and lightweight AI checks.',
-        tm3_t: 'Dedicated Tech Desk (4-Person Cell / 150 Firms)',
-        tm3_d: 'Built around experienced returning women developers in 4-person cells (1 desk, 1 lead, 2 engineers) so support quality never drops as we grow.',
-
-        faq_title: 'Frequently Asked Questions',
-        faq_sub: 'Clear answers to the most common questions before getting started.',
-
-        fm_title: 'Consultation & Beta Inquiry',
-        fm_sub: 'Leave a brief note and we will reply within 1 business day.',
-        hq_copy: 'Copy', hq_hours: 'Mon–Fri 09:30–18:30 KST',
-        lbl_company: 'Company Name *', lbl_name: 'Your Name *', lbl_contact: 'Email or Phone *', lbl_industry: 'Industry', lbl_plan: 'Interested Plan', lbl_message: 'Message (optional)',
-        fm_consent: 'Agree to privacy notice', fm_consent_view: 'View', fm_submit: 'Submit Inquiry',
-        fm_open_mail: 'Send via Email App', fm_copy_summary: 'Copy Summary',
-
-        ft_corp: '4zahri company Inc.', ft_ceo: 'CEO Heejung Yun', ft_addr: '4F, 141 Bangbae-ro, Seocho-gu, Seoul', ft_reg: 'Reg. 434-81-04265',
-        ft_privacy: 'Privacy', ft_terms: 'Terms', ft_email_refusal: 'Email Policy', modal_close: 'Close'
-      }
-    };
-
-    const faqData = {
-      kr: [
-        { q: '전산 담당자가 따로 없는데 도입하고 유지할 수 있나요?', a: '네. 처음 세팅부터 직급별 권한 설정, 기존 거래처 단가 정리, 실무자 안내까지 네자리 전담팀이 직접 맡아 진행합니다. Cloud SaaS 방식은 브라우저만 열면 바로 쓸 수 있어 서버를 따로 관리할 필요가 없습니다.' },
-        { q: '이미 쓰고 있는 회계(더존·이카운트 등)나 송장, 엑셀과 같이 쓸 수 있나요?', a: '가능합니다. 익숙한 프로그램을 무리하게 바꿀 필요 없이, 표준 API나 엑셀 양식 연동으로 필요한 기능부터 하나씩 이어서 쓰실 수 있습니다.' },
-        { q: '회사 정산이나 거래처 자료가 외부 AI 학습에 쓰이지는 않나요?', a: '외부 AI 학습에는 절대 사용되지 않습니다. Google Cloud(GCP) 환경에서도 회사마다 데이터를 분리해 암호화 보관하며, 제조·법조·의료처럼 보안 규정이 엄격한 곳은 사내 서버에 독립 설치하는 로컬 AI 옵션을 선택할 수 있습니다.' },
-        { q: '정부 지원 바우처(AX·DX)나 초기 베타 특가는 어떻게 신청하나요?', a: '구독 확장형은 중소기업 정부 AX·DX 바우처 연계가 가능하며, 업종별 첫 1~3호 기업에는 초기 도입·구독 할인과 1:1 온보딩을 제공합니다. 상단 [도입 문의] 창에 업종과 희망 방식을 남겨주시면 확인 후 안내드립니다.' },
-        { q: '도입한 뒤에 문제가 생기거나 기능을 추가하고 싶으면 어떻게 지원받나요?', a: '고객사 150곳마다 데스크 1명·팀장 1명·개발자 2명으로 구성된 전담 셀이 배정됩니다. 사내 요청·확인 채널(‘커피’)로 바로 접수해 주시면 담당 팀이 빠르게 확인하고 처리합니다.' }
-      ],
-      en: [
-        { q: 'Can we adopt and run this without internal IT staff?', a: 'Yes. Our team handles setup, role permissions, partner rate tables, and staff onboarding directly. Cloud SaaS runs in the browser with no servers to maintain.' },
-        { q: 'Can we keep using our existing accounting, shipping, or Excel tools?', a: 'Yes. You do not have to replace tools your team already knows. Connect them step by step via Open API or structured Excel imports.' },
-        { q: 'Is our billing or partner data ever used to train external AI?', a: 'Never. Cloud SaaS workspaces are isolated and encrypted per company on Google Cloud, and an on-premise Local AI option is available for strict security policies.' },
-        { q: 'How do we apply for SME AX/DX vouchers or Early Beta pricing?', a: 'Flexible Subscription is eligible for Korean SME AX/DX vouchers, and the first 1–3 firms per industry receive Early Beta discounts plus 1:1 onboarding. Open the Contact modal at the top to share your details.' },
-        { q: 'How does ongoing technical support work after launch?', a: 'Every 150 client companies are supported by a dedicated 4-person cell (1 Tech Desk, 1 lead, 2 engineers) so requests are handled quickly without bottlenecks.' }
-      ]
-    };
-
-    const formOptions = {
-      kr: {
-        industry: [
-          { v: 'logistics', t: '물류 · 유통' },
-          { v: 'manufacturing', t: '제조' },
-          { v: 'legal_tax', t: '법조 · 세무 · 회계' },
-          { v: 'medical', t: '의료 · 바이오' },
-          { v: 'service', t: '일반 서비스 · 기타' }
-        ],
-        plan: [
-          { v: 'beta', t: '초기 1~3호 베타 특가 신청' },
-          { v: 'saas', t: '구독 확장형 (Cloud SaaS)' },
-          { v: 'local', t: '일시불 라이선스형 (로컬 AI)' },
-          { v: 'partner', t: '제휴 · 기타 문의' }
-        ],
-        ph: { company: '(주)샘플물류', name: '홍길동', contact: 'name@company.com 또는 010-1234-5678', msg: '직원 수, 바우처 희망 여부, 궁금한 점을 편하게 적어주세요' }
-      },
-      en: {
-        industry: [
-          { v: 'logistics', t: 'Logistics & Distribution' },
-          { v: 'manufacturing', t: 'Manufacturing' },
-          { v: 'legal_tax', t: 'Legal, Tax & Accounting' },
-          { v: 'medical', t: 'Medical & Bio' },
-          { v: 'service', t: 'General Services / Other' }
-        ],
-        plan: [
-          { v: 'beta', t: 'Early Beta (First 1–3 Firms)' },
-          { v: 'saas', t: 'Flexible Subscription (Cloud SaaS)' },
-          { v: 'local', t: 'One-Time License (Local AI)' },
-          { v: 'partner', t: 'Partnership / General' }
-        ],
-        ph: { company: 'Sample Logistics Co.', name: 'Alex Kim', contact: 'alex@company.com or phone', msg: 'Team size, voucher interest, or questions (optional)' }
-      }
-    };
-
-    const legalDocs = {
-      kr: {
-        privacy: { title: '개인정보처리방침', body: ['주식회사 네자리컴퍼니는 상담 회신을 위해 회사명, 담당자명, 연락처, 업종 및 문의 내용을 수집·이용합니다.', '목적 달성 후 지체 없이 파기하며, 열람·삭제 요청은 admin@4zahri.com으로 접수 가능합니다.'] },
-        terms: { title: '서비스 이용약관', body: ['본 사이트는 주식회사 네자리컴퍼니 및 내자리(MyAiDeck) 소개를 위해 운영됩니다.', '실제 도입·구독·설치 조건은 개별 공급 계약서에 따릅니다.'] },
-        emailRefusal: { title: '이메일무단수집거부', body: ['본 웹사이트의 이메일 주소를 자동 수집 프로그램 등으로 무단 수집하는 행위를 거부하며, 위반 시 관련 법령에 따라 처벌됩니다.'] }
-      },
-      en: {
-        privacy: { title: 'Privacy Policy', body: ['4zahri company Inc. collects your company, name, contact, industry, and inquiry strictly to respond to consultations.', 'Contact admin@4zahri.com for any data deletion requests.'] },
-        terms: { title: 'Terms of Service', body: ['Operated by 4zahri company Inc. for corporate introduction.', 'Commercial agreements are governed by separate written contracts.'] },
-        emailRefusal: { title: 'Email Collection Policy', body: ['Unauthorized automated harvesting of email addresses posted on this site is strictly prohibited.'] }
-      }
-    };
-
-    function navigateTo(pageId, opts = {}) {
-      const target = VALID_PAGES.includes(pageId) ? pageId : 'home';
-      state.activePage = target;
-
-      VALID_PAGES.forEach((p) => {
-        const sec = document.getElementById(`page-${p}`);
-        if (sec) sec.classList.toggle('hidden', p !== target);
-      });
-
-      document.querySelectorAll('button[data-nav]').forEach((btn) => {
-        const isCurrent = btn.getAttribute('data-nav') === target;
-        const isMobile = btn.closest('nav')?.classList.contains('md:hidden');
-        if (isCurrent) {
-          btn.className = isMobile
-            ? 'py-1.5 rounded-lg bg-white text-navy font-semibold shadow-sm transition-all'
-            : 'px-6 py-1.5 rounded-full text-sm bg-white text-navy font-semibold shadow-sm transition-all';
-          btn.setAttribute('aria-current', 'page');
-        } else {
-          btn.className = isMobile
-            ? 'py-1.5 rounded-lg text-slate-500 hover:text-navy font-medium transition-all'
-            : 'px-6 py-1.5 rounded-full text-sm text-slate-500 hover:text-navy font-medium transition-all';
-          btn.removeAttribute('aria-current');
-        }
-      });
-
-      if (!opts.skipHash) {
-        try { if (window.location.hash !== `#${target}`) history.pushState(null, '', `#${target}`); } catch {}
-      }
-      if (!opts.skipScrollTop) {
-        try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
-      }
-    }
-
-    function detectInitialPage() {
-      try {
-        const h = window.location.hash.replace('#', '').trim();
-        if (VALID_PAGES.includes(h)) return h;
-      } catch {}
-      return 'home';
-    }
-
-    function detectInitialLanguage() {
-      try {
-        const q = new URLSearchParams(window.location.search).get('lang');
-        if (q === 'en' || q === 'kr') return q;
-        const saved = localStorage.getItem('4zahri_lang');
-        if (saved === 'en' || saved === 'kr') return saved;
-      } catch {}
-      return 'kr';
-    }
-
-    function setLanguage(lang) {
-      state.lang = lang;
-      try { localStorage.setItem('4zahri_lang', lang); } catch {}
-      document.documentElement.lang = lang === 'kr' ? 'ko' : 'en';
-      document.title = i18n[lang].page_title;
-
-      document.getElementById('btn-lang-kr').className = lang === 'kr' ? 'px-2.5 py-1 rounded-full bg-white text-navy shadow-sm' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-navy';
-      document.getElementById('btn-lang-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-full bg-white text-navy shadow-sm' : 'px-2.5 py-1 rounded-full text-slate-500 hover:text-navy';
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[lang][key] !== undefined) el.textContent = i18n[lang][key];
-      });
-      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-        const key = el.getAttribute('data-i18n-html');
-        if (i18n[lang][key] !== undefined) el.innerHTML = i18n[lang][key];
-      });
-
-      renderScreenshotCarousel();
-      renderBrochureSlots();
-      renderFaqAccordion();
-      renderFormControls();
-      if (state.openLegalType) renderLegalModalContent(state.openLegalType);
-    }
-
-    function buildSlidePlaceholderHtml(slide, dict) {
-      if (slide.kind === 'billing') {
-        return `<div class="h-full w-full bg-white px-12 sm:px-16 py-6 sm:py-7 flex flex-col justify-between">
-          <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
-            <div class="col-span-12 sm:col-span-7 rounded-xl bg-surface/70 border border-slate-100 p-4 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-semibold text-navy">${dict.shot_bill_t}</span>
-                  <span class="text-[11px] font-medium text-accent">${dict.shot_bill_badge}</span>
-                </div>
-                <div class="space-y-2">
-                  <div class="h-8 rounded-lg bg-white border border-slate-200/70 px-3 flex items-center justify-between"><span class="h-2 w-28 rounded bg-slate-200/90"></span><span class="h-2 w-12 rounded bg-emerald-100"></span></div>
-                  <div class="h-8 rounded-lg bg-white border border-blue-200/80 px-3 flex items-center justify-between"><span class="h-2 w-32 rounded bg-slate-200"></span><span class="h-2 w-14 rounded bg-blue-100"></span></div>
-                  <div class="hidden sm:flex h-8 rounded-lg bg-white border border-slate-200/70 px-3 items-center justify-between"><span class="h-2 w-24 rounded bg-slate-200/80"></span><span class="h-2 w-12 rounded bg-slate-100"></span></div>
-                </div>
-              </div>
-              <p class="text-[11px] text-slate-400 pt-3 border-t border-slate-100 mt-3">${dict.shot_placeholder_note}</p>
-            </div>
-            <div class="hidden sm:flex sm:col-span-5 flex-col justify-between rounded-xl bg-surface border border-slate-100 p-4">
-              <div class="space-y-2.5">
-                <div class="h-2.5 w-20 rounded bg-slate-200/80"></div>
-                <div class="rounded-lg bg-white border border-slate-200/70 p-3 space-y-2">
-                  <div class="h-2 w-16 rounded bg-blue-100"></div>
-                  <div class="h-2 w-full rounded bg-slate-100"></div>
-                  <div class="h-2 w-4/5 rounded bg-slate-100"></div>
-                </div>
-                <div class="rounded-lg bg-white border border-slate-200/70 p-3 space-y-2">
-                  <div class="h-2 w-20 rounded bg-slate-200"></div>
-                  <div class="h-2 w-3/4 rounded bg-slate-100"></div>
-                </div>
-              </div>
-              <div class="h-2 w-24 rounded bg-slate-200/60"></div>
-            </div>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <div class="brand">
+            <svg aria-hidden="true" class="wordmark" viewBox="0 0 264 76">
+              <use href="#ci-4zahri-wordmark"></use>
+            </svg>
+            <span data-en="4zahri company Inc.">주식회사 네자리컴퍼니</span>
           </div>
-        </div>`;
-      }
-      if (slide.kind === 'coffee') {
-        return `<div class="h-full w-full bg-white px-12 sm:px-16 py-6 sm:py-7 flex flex-col justify-between">
-          <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
-            <div class="col-span-12 sm:col-span-6 rounded-xl bg-surface/70 border border-slate-100 p-4 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-xs font-semibold text-coffee">${dict.shot_side_t}</span>
-                  <span class="h-2 w-10 rounded bg-amber-100"></span>
-                </div>
-                <div class="space-y-2.5">
-                  <div class="rounded-lg bg-white border border-slate-200/70 p-3 space-y-1.5">
-                    <div class="h-2 w-20 rounded bg-slate-200"></div>
-                    <div class="h-2 w-full rounded bg-slate-100"></div>
-                    <div class="h-2 w-2/3 rounded bg-slate-100"></div>
-                  </div>
-                  <div class="rounded-lg bg-white border border-slate-200/70 p-3 space-y-1.5">
-                    <div class="h-2 w-16 rounded bg-slate-200"></div>
-                    <div class="h-2 w-5/6 rounded bg-slate-100"></div>
-                  </div>
-                </div>
-              </div>
-              <p class="text-[11px] text-slate-400 pt-3 border-t border-slate-100 mt-3">${dict.shot_placeholder_note}</p>
-            </div>
-            <div class="hidden sm:flex sm:col-span-6 flex-col justify-between rounded-xl bg-surface border border-slate-100 p-4">
-              <div class="space-y-2.5">
-                <span class="text-xs font-semibold text-navy">${dict.shot_hist_t}</span>
-                <div class="space-y-2 pt-1">
-                  <div class="flex items-center gap-2.5 rounded-lg bg-white border border-slate-200/70 px-3 py-2.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="h-2 w-32 rounded bg-slate-200/80"></span></div>
-                  <div class="flex items-center gap-2.5 rounded-lg bg-white border border-slate-200/70 px-3 py-2.5"><span class="w-2 h-2 rounded-full bg-blue-300"></span><span class="h-2 w-36 rounded bg-slate-200/80"></span></div>
-                  <div class="flex items-center gap-2.5 rounded-lg bg-white border border-slate-200/70 px-3 py-2.5"><span class="w-2 h-2 rounded-full bg-emerald-300"></span><span class="h-2 w-28 rounded bg-slate-200/80"></span></div>
-                </div>
-              </div>
-              <div class="h-2 w-24 rounded bg-slate-200/60"></div>
-            </div>
-          </div>
-        </div>`;
-      }
-      return `<div class="h-full w-full bg-white px-12 sm:px-16 py-6 sm:py-7 flex flex-col justify-between">
-        <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
-          <div class="hidden sm:flex sm:col-span-3 flex-col justify-between rounded-xl bg-surface border border-slate-100 p-3.5">
-            <div class="space-y-2">
-              <div class="h-2.5 w-14 rounded bg-slate-200/80 mb-2"></div>
-              <div class="h-7 rounded-lg bg-white border border-slate-200/80 px-2.5 flex items-center"><span class="text-[11px] font-medium text-navy truncate">${dict.shot_nav_1}</span></div>
-              <div class="h-6 rounded-lg px-2.5 flex items-center"><span class="text-[11px] text-slate-400 truncate">${dict.shot_nav_2}</span></div>
-              <div class="h-6 rounded-lg px-2.5 flex items-center"><span class="text-[11px] text-slate-400 truncate">${dict.shot_nav_3}</span></div>
-            </div>
-            <div class="h-2 w-16 rounded bg-slate-200/60"></div>
-          </div>
-          <div class="col-span-12 sm:col-span-9 rounded-xl bg-surface/70 border border-slate-100 p-4 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-semibold text-navy">${dict.shot_main_t}</span>
-                <span class="text-[11px] text-slate-400">${dict.shot_ready_tag}</span>
-              </div>
-              <div class="space-y-2">
-                <div class="h-8 rounded-lg bg-white border border-slate-200/70 px-3 flex items-center justify-between"><span class="h-2 w-32 rounded bg-slate-200/90"></span><span class="h-2 w-12 rounded bg-slate-100"></span></div>
-                <div class="h-8 rounded-lg bg-white border border-slate-200/70 px-3 flex items-center justify-between"><span class="h-2 w-40 rounded bg-slate-200/80"></span><span class="h-2 w-10 rounded bg-blue-100"></span></div>
-                <div class="hidden sm:flex h-8 rounded-lg bg-white border border-slate-200/70 px-3 items-center justify-between"><span class="h-2 w-28 rounded bg-slate-200/70"></span><span class="h-2 w-14 rounded bg-slate-100"></span></div>
-              </div>
-            </div>
-            <p class="text-[11px] text-slate-400 pt-3 border-t border-slate-100 mt-3">${dict.shot_placeholder_note}</p>
-          </div>
+          <p data-en="CEO Heejung Yun · Business registration 434-81-04265">
+            대표 윤희정 · 사업자등록번호 434-81-04265
+          </p>
+          <p data-en="4F, 141 Bangbae-ro, Seocho-gu, Seoul">서울 서초구 방배로 141 4F</p>
+          <p>
+            <a href="mailto:admin@4zahri.com">admin@4zahri.com</a>
+            · © 2026 4zahri
+          </p>
         </div>
-      </div>`;
-    }
-
-    function handleSlideImgError(imgEl) {
-      if (!imgEl) return;
-      imgEl.classList.add('hidden');
-      const fallback = imgEl.nextElementSibling;
-      if (fallback) fallback.classList.remove('hidden');
-    }
-
-    function renderScreenshotCarousel(overrideSlides) {
-      const slides = Array.isArray(overrideSlides) && overrideSlides.length ? overrideSlides : PRODUCT_SCREENSHOTS;
-      const track = document.getElementById('carousel-track');
-      const dots = document.getElementById('carousel-dots');
-      const prevBtn = document.getElementById('carousel-prev-btn');
-      const nextBtn = document.getElementById('carousel-next-btn');
-      const dict = i18n[state.lang];
-      if (!track || !slides.length) return;
-
-      if (prevBtn) { prevBtn.setAttribute('aria-label', dict.shot_prev); prevBtn.classList.toggle('hidden', slides.length <= 1); }
-      if (nextBtn) { nextBtn.setAttribute('aria-label', dict.shot_next); nextBtn.classList.toggle('hidden', slides.length <= 1); }
-
-      track.innerHTML = slides.map((slide, idx) => {
-        const title = slide.title?.[state.lang] || slide.title?.kr || '';
-        const src = (slide.src || '').trim();
-        const placeholderHtml = buildSlidePlaceholderHtml(slide, dict);
-        if (src) {
-          const safeSrc = src.replace(/"/g, '&quot;');
-          const safeAlt = title.replace(/"/g, '&quot;');
-          return `<div class="carousel-slide aspect-[16/9] max-h-[440px] bg-slate-50 overflow-hidden" data-slide-index="${idx}">
-            <img src="${safeSrc}" alt="${safeAlt}" class="w-full h-full object-cover object-top" onerror="handleSlideImgError(this)" />
-            <div class="slide-fallback hidden h-full w-full">${placeholderHtml}</div>
-          </div>`;
-        }
-        return `<div class="carousel-slide sm:aspect-[16/9] sm:max-h-[420px] bg-white overflow-hidden" data-slide-index="${idx}">${placeholderHtml}</div>`;
-      }).join('');
-
-      if (dots) {
-        dots.innerHTML = slides.length > 1
-          ? slides.map((slide, idx) => {
-              const label = (slide.title?.[state.lang] || `${idx + 1}`).replace(/"/g, '&quot;');
-              return `<button type="button" role="tab" onclick="goToSlide(${idx})" data-dot-index="${idx}" aria-label="${label}" class="h-1.5 rounded-full transition-all"></button>`;
-            }).join('')
-          : '';
-      }
-
-      goToSlide(state.activeSlide, slides);
-    }
-
-    function goToSlide(index, overrideSlides) {
-      const slides = Array.isArray(overrideSlides) && overrideSlides.length ? overrideSlides : PRODUCT_SCREENSHOTS;
-      if (!slides.length) return;
-      const total = slides.length;
-      state.activeSlide = ((index % total) + total) % total;
-
-      const track = document.getElementById('carousel-track');
-      if (track) track.style.transform = `translateX(-${state.activeSlide * 100}%)`;
-
-      const current = slides[state.activeSlide];
-      const pad = (n) => String(n).padStart(2, '0');
-      const bar = document.getElementById('carousel-url-bar');
-      const counter = document.getElementById('carousel-counter');
-      const titleEl = document.getElementById('carousel-slide-title');
-      const captionEl = document.getElementById('carousel-slide-caption');
-
-      if (bar) bar.textContent = current.urlBar || 'app.4zahri.com/myaideck';
-      if (counter) counter.textContent = `${pad(state.activeSlide + 1)} / ${pad(total)}`;
-      if (titleEl) titleEl.textContent = current.title?.[state.lang] || current.title?.kr || '';
-      if (captionEl) captionEl.textContent = current.caption?.[state.lang] || current.caption?.kr || '';
-
-      document.querySelectorAll('#carousel-dots button[data-dot-index]').forEach((dot) => {
-        const isActive = Number(dot.getAttribute('data-dot-index')) === state.activeSlide;
-        dot.className = isActive ? 'w-5 h-1.5 rounded-full bg-navy transition-all' : 'w-1.5 h-1.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
-        dot.setAttribute('aria-selected', String(isActive));
-      });
-    }
-
-    function stepCarousel(delta) { goToSlide(state.activeSlide + delta); }
-
-    function handleCarouselKeydown(e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); stepCarousel(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); stepCarousel(1); }
-    }
-
-    function handleCarouselTouchStart(e) {
-      if (e.touches && e.touches.length === 1) state.touchStartX = e.touches[0].clientX;
-    }
-
-    function handleCarouselTouchEnd(e) {
-      if (state.touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
-      const diff = e.changedTouches[0].clientX - state.touchStartX;
-      state.touchStartX = null;
-      if (Math.abs(diff) >= 40) stepCarousel(diff < 0 ? 1 : -1);
-    }
-
-    function renderBrochureSlots(overrideUrl) {
-      const url = (overrideUrl !== undefined ? overrideUrl : BROCHURE_PDF_URL).trim();
-      const dict = i18n[state.lang];
-      const heroSlot = document.getElementById('hero-brochure-slot');
-      const barSlot = document.getElementById('brochure-action-slot');
-
-      if (url) {
-        const safeUrl = url.replace(/"/g, '&quot;');
-        if (heroSlot) {
-          heroSlot.innerHTML = `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-navy underline underline-offset-4 decoration-slate-300 hover:decoration-navy transition-colors">${dict.brochure_dl}</a>`;
-        }
-        if (barSlot) {
-          barSlot.innerHTML = `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" download class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-slate-300 hover:border-navy text-navy text-sm font-medium transition-colors">${dict.brochure_dl}</a>`;
-        }
-      } else {
-        if (heroSlot) {
-          heroSlot.innerHTML = `<button type="button" onclick="openBrochureRequest(this)" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-navy underline underline-offset-4 decoration-slate-300 hover:decoration-navy transition-colors">${dict.brochure_req}</button>`;
-        }
-        if (barSlot) {
-          barSlot.innerHTML = `<button type="button" onclick="openBrochureRequest(this)" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-slate-300 hover:border-navy text-navy text-sm font-medium transition-colors">${dict.brochure_req}</button>`;
-        }
-      }
-    }
-
-    function openBrochureRequest(triggerEl = null) {
-      openInquiryModal('beta', triggerEl);
-      const msgEl = document.getElementById('f-message');
-      if (msgEl && !msgEl.value.trim()) {
-        msgEl.value = i18n[state.lang].brochure_prefill;
-      }
-    }
-
-    function openInquiryModal(planCode = 'beta', triggerEl = null) {
-      state.inquiryModalOpen = true;
-      state.lastInquiryTrigger = triggerEl || document.activeElement;
-      const sel = document.getElementById('f-plan');
-      if (sel && planCode) sel.value = planCode;
-      document.getElementById('inquiryModal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-      setTimeout(() => document.getElementById('f-company')?.focus(), 50);
-    }
-
-    function closeInquiryModal() {
-      if (!state.inquiryModalOpen) return;
-      state.inquiryModalOpen = false;
-      document.getElementById('inquiryModal').classList.add('hidden');
-      if (!state.openLegalType) document.body.classList.remove('overflow-hidden');
-      state.lastInquiryTrigger?.focus?.();
-      state.lastInquiryTrigger = null;
-    }
-
-    function toggleFaq(idx) { state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx; renderFaqAccordion(); }
-    function renderFaqAccordion() {
-      document.getElementById('faq-accordion').innerHTML = faqData[state.lang].map((item, idx) => {
-        const open = state.openFaqIndex === idx;
-        return `<div>
-          <button type="button" onclick="toggleFaq(${idx})" aria-expanded="${open}"
-            class="w-full text-left py-5 flex items-center justify-between gap-4 text-[15px] sm:text-base font-semibold text-navy hover:text-accent transition-colors">
-            <span>${item.q}</span>
-            <span class="text-slate-400 text-lg shrink-0">${open ? '−' : '+'}</span>
+        <div class="footer-links">
+          <button data-legal="privacy" type="button">
+            <span data-en="Inquiry privacy notice">문의 개인정보 안내</span>
           </button>
-          <div class="${open ? 'block' : 'hidden'} pb-5 text-sm sm:text-[15px] text-slate-600 leading-relaxed animate-fade">${item.a}</div>
-        </div>`;
-      }).join('');
-    }
+          <button data-legal="terms" type="button"><span data-en="Terms">이용 안내</span></button>
+          <button data-legal="email" type="button">
+            <span data-en="Email collection policy">이메일무단수집거부</span>
+          </button>
+          <button data-overview="" type="button">
+            <span data-en="Product summary">제품 소개 요약</span>
+          </button>
+        </div>
+      </div>
+    </footer>
 
-    function renderFormControls() {
-      const cfg = formOptions[state.lang];
-      const indSel = document.getElementById('f-industry'), prevInd = indSel.value || 'logistics';
-      indSel.innerHTML = cfg.industry.map((i) => `<option value="${i.v}">${i.t}</option>`).join('');
-      indSel.value = prevInd;
+    <dialog aria-labelledby="inquiryTitle" class="dialog" id="inquiry">
+      <div class="dialog-inner">
+        <div class="dialog-top">
+          <h2 data-en="Email inquiry" id="inquiryTitle">이메일로 도입 문의</h2>
+          <button aria-label="닫기" class="close" data-close="" type="button">×</button>
+        </div>
+        <p
+          class="intro"
+          data-en="Write your question below, then open your email app or copy the text to send. Submitting this form does not transmit data on its own.">
+          문의 내용을 적은 뒤 이메일 앱으로 보내거나 내용을 복사해 전달해 주세요. 이 화면에서 별도로 서버
+          접수되지는 않습니다.
+        </p>
+        <form id="contactForm">
+          <div class="form-grid">
+            <label class="field">
+              <span data-en="Company (optional)">회사명 (선택)</span>
+              <input autocomplete="organization" maxlength="100" name="company" />
+            </label>
+            <label class="field">
+              <span data-en="Name (optional)">담당자 성함 (선택)</span>
+              <input autocomplete="name" maxlength="80" name="name" />
+            </label>
+            <label class="field full">
+              <span data-en="Inquiry type">문의 유형</span>
+              <select id="inquiryKind" name="kind">
+                <option data-en="General inquiry" value="general">일반 도입 문의</option>
+                <option data-en="Subscription" value="saas">구독형</option>
+                <option data-en="On-premises" value="local">설치형 (사내 서버 · 로컬 AI)</option>
+                <option data-en="Early pilot" value="beta">초기 실증 참여</option>
+                <option data-en="Product information" value="brochure">제품 소개 자료 요청</option>
+              </select>
+            </label>
+            <label class="field full">
+              <span data-en="Your question">문의 내용</span>
+              <textarea id="message" maxlength="1500" name="message" required="" rows="4"></textarea>
+            </label>
+          </div>
+          <p
+            class="form-note"
+            data-en="Send through your email app or copy the text to admin@4zahri.com. Please avoid including sensitive partner data or personal information.">
+            이메일 앱에서 직접 전송하거나 내용을 복사해 admin@4zahri.com으로 보내 주세요. 민감한 거래처 자료나
+            개인정보는 적지 마세요.
+          </p>
+          <div class="form-buttons">
+            <button class="btn primary" type="submit">
+              <span data-en="Open email app">이메일 앱 열기</span>
+              ↗
+            </button>
+            <button class="btn" id="copyBtn" type="button">
+              <span data-en="Copy text">내용 복사</span>
+            </button>
+          </div>
+          <p aria-live="polite" class="status-msg" id="formStatus" role="status"></p>
+        </form>
+        <a class="textlink" href="mailto:admin@4zahri.com">admin@4zahri.com</a>
+      </div>
+    </dialog>
 
-      const planSel = document.getElementById('f-plan'), prevPlan = planSel.value || 'beta';
-      planSel.innerHTML = cfg.plan.map((p) => `<option value="${p.v}">${p.t}</option>`).join('');
-      planSel.value = prevPlan;
+    <dialog aria-labelledby="legalTitle" class="dialog" id="legal">
+      <div class="dialog-inner">
+        <div class="dialog-top">
+          <h2 id="legalTitle"></h2>
+          <button aria-label="닫기" class="close" data-close="" type="button">×</button>
+        </div>
+        <div class="legal-copy" id="legalBody"></div>
+      </div>
+    </dialog>
 
-      document.getElementById('f-company').placeholder = cfg.ph.company;
-      document.getElementById('f-name').placeholder = cfg.ph.name;
-      document.getElementById('f-contact').placeholder = cfg.ph.contact;
-      document.getElementById('f-message').placeholder = cfg.ph.msg;
-    }
+    <dialog aria-labelledby="overviewTitle" class="dialog overview" id="overview">
+      <div class="dialog-inner">
+        <div class="dialog-top">
+          <div>
+            <p class="eyebrow" data-en="4zahri company Inc.">주식회사 네자리컴퍼니</p>
+            <h2 data-en="MyAiDeck · Product summary" id="overviewTitle">내자리(MyAiDeck) 제품 소개</h2>
+          </div>
+          <button aria-label="닫기" class="close" data-close="" type="button">×</button>
+        </div>
+        <p
+          class="intro"
+          data-en="A browser-based workspace platform for small businesses combining daily collaboration, custom business modules, controlled AI and practical security.">
+          메신저·메일·일정·엑셀에 흩어진 업무를 한 화면에 모으고, 사내 AI와 맞춤 업무 모듈을 안전하게 연결하는
+          중소기업 업무 플랫폼입니다.
+        </p>
+        <div class="overview-block">
+          <h3 data-en="Core workspace &amp; modules">기본 워크스페이스와 업무 모듈</h3>
+          <ul>
+            <li
+              data-en="My Desk: role-based 2-tier widget layout, multi-window multitasking and personal seat presets">
+              내자리 데스크: 역할별 위젯 배치, 멀티 윈도우 동시 작업, 화면 배율·즐겨찾기 개인 설정
+            </li>
+            <li
+              data-en="Coffee, SoTalk &amp; Smart Calendar: tracked work requests, quick messages, company notices with read checks, and shared calendars">
+              커피 · 소톡 · 스마트 일정: 요청·진행·완료 이력 관리, 전사피드 읽음 확인, 부서 공유 일정
+            </li>
+            <li
+              data-en="External Mail &amp; Excel: Google Workspace, Microsoft 365, Naver Works, IMAP/CalDAV sync, email-to-Coffee conversion, and XLSX/CSV import/export">
+              외부 통합 웹메일 · 엑셀: Google·M365·네이버웍스·IMAP 연동, 메일→커피 요청 전환, XLSX/CSV 입출력
+            </li>
+            <li
+              data-en="Custom business modules: plug in domain screens such as logistics billing checks, orders or inventory">
+              맞춤 업무 모듈: 물류·유통 단가 정산 검수, 발주, 재고 등 회사별 전용 업무 화면 확장
+            </li>
+          </ul>
+        </div>
+        <div class="overview-block">
+          <h3 data-en="AI &amp; Security">AI와 보안 구조</h3>
+          <ul>
+            <li
+              data-en="Built-in browser AI &amp; quick rule commands (no external transfer), plus optional Gemini, GPT, Claude, HyperCLOVA X or on-premises Ollama with monthly budget caps">
+              브라우저 내장 경량 AI·정형 명령어 기본 제공, 외부 AI(Gemini·GPT·Claude·HyperCLOVA X) 또는 사내
+              로컬 AI(Ollama) 선택 연결 및 월간 예산 한도 관리
+            </li>
+            <li
+              data-en="AI actions strictly bounded by user permissions and explicit approval before execution">
+              AI는 담당자 권한 범위 안에서만 작동하며, 실행 전 사용자 승인 필수
+            </li>
+            <li
+              data-en="Company data isolation, granular menu permissions, external partner access keys, IP allowlists, TOTP 2FA and 4-digit PIN screen lock">
+              회사별 데이터 격리, 역할·부서별 메뉴 세부 권한, 외부 협력사 인증키 통제, 허용 IP 대역 제한,
+              2단계 인증(OTP), 4자리 PIN 화면 잠금
+            </li>
+          </ul>
+        </div>
+        <div class="overview-block">
+          <h3 data-en="Deployment &amp; timeline">도입 방식 및 일정</h3>
+          <p
+            data-en="Subscription (browser-based, company-isolated) or On-premises (internal server, optional local AI). Quotes reflect selected options, setup, migration and custom module scope.">
+            구독형(브라우저 이용 · 회사별 격리)과 설치형(사내 서버 · 로컬 AI 운영 가능) 중 선택할 수 있으며,
+            선택 기능·초기 설정·자료 이관·맞춤 모듈 범위에 따라 견적을 안내합니다.
+          </p>
+          <p
+            data-en="Typical core workspace setup: 1.5–3 weeks (varies with custom modules and integrations).">
+            기본 워크스페이스 기준 도입 기간: 약 1.5~3주 (맞춤 모듈 및 외부 연동 범위에 따라 변동)
+          </p>
+        </div>
+        <div class="overview-block">
+          <h3 data-en="Contact">문의</h3>
+          <p>
+            admin@4zahri.com ·
+            <span data-en="4zahri company Inc. · Seoul, Korea">
+              주식회사 네자리컴퍼니 · 서울 서초구 방배로 141 4F
+            </span>
+          </p>
+          <p
+            class="small"
+            data-en="Summary of MyAiDeck website information. Final scope, pricing and support terms are confirmed in individual agreements.">
+            홈페이지 주요 내용을 정리한 요약본입니다. 실제 도입 범위와 지원 조건은 개별 계약에 따릅니다.
+          </p>
+        </div>
+        <div class="actions overview-actions">
+          <button class="btn primary" id="printOverview" type="button">
+            <span data-en="Print / save as PDF">인쇄 / PDF 저장</span>
+          </button>
+          <button class="btn" data-close="" type="button">
+            <span data-en="Close">닫기</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
 
-    function isValidContact(val) {
-      const digits = val.replace(/[^0-9]/g, '');
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || (digits.length >= 9 && digits.length <= 13);
-    }
-
-    async function submitCorporateForm(e) {
-      e.preventDefault();
-      ['company', 'name', 'contact', 'consent'].forEach((id) => { const el = document.getElementById(`err-${id}`); if (el) { el.classList.add('hidden'); el.textContent = ''; } });
-      ['f-company', 'f-name', 'f-contact'].forEach((id) => document.getElementById(id).classList.remove('border-rose-500'));
-
-      const lang = state.lang;
-      const company = document.getElementById('f-company').value.trim();
-      const name = document.getElementById('f-name').value.trim();
-      const contact = document.getElementById('f-contact').value.trim();
-      const industryText = document.getElementById('f-industry').selectedOptions[0]?.text || '';
-      const planText = document.getElementById('f-plan').selectedOptions[0]?.text || '';
-      const message = document.getElementById('f-message').value.trim();
-      const consent = document.getElementById('f-consent').checked;
-
-      let firstBad = null;
-      const setErr = (f, m) => {
-        const el = document.getElementById(`err-${f}`); el.textContent = m; el.classList.remove('hidden');
-        const inp = document.getElementById(`f-${f}`);
-        if (inp && inp.type !== 'checkbox') inp.classList.add('border-rose-500');
-        firstBad = firstBad || inp;
-      };
-      if (!company) setErr('company', lang === 'kr' ? '회사명을 입력해 주세요.' : 'Please enter your company name.');
-      if (!name) setErr('name', lang === 'kr' ? '성함을 입력해 주세요.' : 'Please enter your name.');
-      if (!contact || !isValidContact(contact)) setErr('contact', lang === 'kr' ? '이메일 또는 전화번호를 확인해 주세요.' : 'Please enter a valid email or phone.');
-      if (!consent) setErr('consent', lang === 'kr' ? '개인정보 수집·이용에 동의해 주세요.' : 'Please agree to the privacy notice.');
-      if (firstBad) { firstBad.focus(); return; }
-
-      const summary = lang === 'kr'
-        ? `[4zahri 도입 상담]\n- 회사명: ${company}\n- 담당자: ${name}\n- 연락처: ${contact}\n- 업종: ${industryText}\n- 방식: ${planText}\n- 내용: ${message || '(없음)'}`
-        : `[4zahri Inquiry]\n- Company: ${company}\n- Name: ${name}\n- Contact: ${contact}\n- Industry: ${industryText}\n- Plan: ${planText}\n- Message: ${message || '(None)'}`;
-      state.lastInquirySummary = summary;
-      document.getElementById('formMailtoLink').href = `mailto:admin@4zahri.com?subject=${encodeURIComponent(`[4zahri] ${company} · ${planText}`)}&body=${encodeURIComponent(summary)}`;
-
-      const submitBtn = document.getElementById('formSubmitBtn');
-      const box = document.getElementById('formConfirmationCard');
-      const fallback = document.getElementById('formFallbackActions');
-
-      if (INQUIRY_ENDPOINT) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = lang === 'kr' ? '전송 중...' : 'Sending...';
-        try {
-          const res = await fetch(INQUIRY_ENDPOINT, {
-            method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ company, name, contact, industry: industryText, plan: planText, message, lang })
-          });
-          if (!res.ok) throw new Error('failed');
-          document.getElementById('formConfTitle').textContent = lang === 'kr' ? '✓ 문의가 접수되었습니다.' : '✓ Your inquiry has been received.';
-          document.getElementById('formConfBody').textContent = lang === 'kr' ? `${company} ${name} 님, 확인 후 1영업일 이내에 회신드리겠습니다.` : `Thank you, ${name}. We will reply within 1 business day.`;
-          fallback.classList.add('hidden');
-          box.classList.remove('hidden');
-          showToast(lang === 'kr' ? `${company} 문의 접수 완료` : `Inquiry sent for ${company}`);
-          document.getElementById('corporateInquiryForm').reset();
-          renderFormControls();
-          return;
-        } catch {} finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = i18n[lang].fm_submit;
-        }
-      }
-
-      document.getElementById('formConfTitle').textContent = lang === 'kr' ? '✓ 문의 내용이 정리되었습니다.' : '✓ Your inquiry is ready to send.';
-      document.getElementById('formConfBody').textContent = lang === 'kr' ? '아래 버튼으로 이메일 앱에서 바로 보내시거나, 내용을 복사해 admin@4zahri.com으로 보내주세요.' : 'Send directly via your email app below or copy and email admin@4zahri.com.';
-      fallback.classList.remove('hidden');
-      box.classList.remove('hidden');
-      showToast(lang === 'kr' ? '문의 요약 준비 완료' : 'Inquiry summary ready');
-    }
-
-    async function copyLastInquirySummary() { if (state.lastInquirySummary) await copyText(state.lastInquirySummary, state.lang === 'kr' ? '문의 내용이 복사되었습니다' : 'Summary copied'); }
-    async function copyOfficialEmail() { await copyText('admin@4zahri.com', state.lang === 'kr' ? 'admin@4zahri.com 복사됨' : 'Copied admin@4zahri.com'); }
-    async function copyText(txt, toastMsg) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(txt);
-        else { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }
-        showToast(toastMsg);
-      } catch { showToast(txt); }
-    }
-
-    function openLegalModal(type, triggerEl) {
-      state.openLegalType = type; state.lastLegalTrigger = triggerEl || document.activeElement;
-      renderLegalModalContent(type);
-      document.getElementById('legalModal').classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-      setTimeout(() => document.getElementById('legalModalCloseBtn')?.focus(), 40);
-    }
-    function renderLegalModalContent(type) {
-      const doc = legalDocs[state.lang][type]; if (!doc) return;
-      document.getElementById('legalModalTitle').textContent = doc.title;
-      const body = document.getElementById('legalModalBody'); body.textContent = '';
-      doc.body.forEach((txt) => { const p = document.createElement('p'); p.textContent = txt; body.appendChild(p); });
-    }
-    function closeLegalModal() {
-      if (!state.openLegalType) return;
-      state.openLegalType = null;
-      document.getElementById('legalModal').classList.add('hidden');
-      if (!state.inquiryModalOpen) document.body.classList.remove('overflow-hidden');
-      state.lastLegalTrigger?.focus?.();
-      state.lastLegalTrigger = null;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('floatingToast');
-      document.getElementById('floatingToastText').textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (state.openLegalType) closeLegalModal();
-        else if (state.inquiryModalOpen) closeInquiryModal();
-      }
-    });
-    window.addEventListener('hashchange', () => navigateTo(detectInitialPage(), { skipHash: true }));
-    document.addEventListener('DOMContentLoaded', () => {
-      setLanguage(detectInitialLanguage());
-      navigateTo(detectInitialPage(), { skipHash: true, skipScrollTop: true });
-    });
-  </script>
-</body>
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>
