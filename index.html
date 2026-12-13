@@ -1401,16 +1401,26 @@
     <dialog aria-labelledby="inquiryTitle" class="dialog" id="inquiry">
       <div class="dialog-inner">
         <div class="dialog-top">
-          <h2 data-en="Email inquiry" id="inquiryTitle">이메일로 도입 문의</h2>
+          <h2 data-en="Inquiry" id="inquiryTitle">도입 문의</h2>
           <button aria-label="닫기" class="close" data-close="" type="button">×</button>
         </div>
-        <p
-          class="intro"
-          data-en="Write your question below, then open your email app or copy the text to send. Submitting this form does not transmit data on its own.">
-          문의 내용을 적은 뒤 이메일 앱으로 보내거나 내용을 복사해 전달해 주세요. 이 화면에서 별도로 서버
-          접수되지는 않습니다.
+        <p class="intro">
+          <span data-en="Please leave any questions about adopting MyAiDeck or our services.">
+            내자리 도입 및 서비스에 대해 궁금한 사항을 남겨주세요.
+          </span>
+          <span data-en="We will review your inquiry and get back to you.">
+            담당자가 확인 후 안내해 드리겠습니다.
+          </span>
         </p>
-        <form id="contactForm">
+        <form action="https://formspree.io/f/xxxxxxxx" id="contactForm" method="post" novalidate="">
+          <input
+            aria-hidden="true"
+            autocomplete="off"
+            class="form-gotcha"
+            name="_gotcha"
+            tabindex="-1"
+            type="text"
+          />
           <div class="form-grid">
             <label class="field">
               <span data-en="Company (optional)">회사명 (선택)</span>
@@ -1420,39 +1430,114 @@
               <span data-en="Name (optional)">담당자 성함 (선택)</span>
               <input autocomplete="name" maxlength="80" name="name" />
             </label>
+            <div class="field full">
+              <label for="emailLocal">
+                <span data-en="Email">이메일</span><span aria-hidden="true" class="req">*</span>
+              </label>
+              <div class="email-row">
+                <input
+                  autocomplete="off"
+                  id="emailLocal"
+                  inputmode="email"
+                  maxlength="64"
+                  aria-describedby="emailError"
+                  required=""
+                  type="text"
+                />
+                <span aria-hidden="true" class="email-at">@</span>
+                <select id="emailDomain" required="">
+                  <option data-en="Enter domain" selected="" value="custom">직접 입력</option>
+                  <option>gmail.com</option>
+                  <option>naver.com</option>
+                  <option>daum.net</option>
+                  <option>hanmail.net</option>
+                  <option>nate.com</option>
+                  <option>kakao.com</option>
+                  <option>outlook.com</option>
+                  <option>hotmail.com</option>
+                </select>
+                <input
+                  autocomplete="off"
+                  class="email-domain-custom"
+                  id="emailDomainCustom"
+                  maxlength="80"
+                  aria-describedby="emailError"
+                  placeholder="example.com"
+                  required=""
+                  type="text"
+                />
+              </div>
+              <p class="field-error" data-en="* Required field" hidden="" id="emailError">
+                * 필수 입력 항목
+              </p>
+              <input id="emailFull" name="email" type="hidden" />
+            </div>
             <label class="field full">
-              <span data-en="Inquiry type">문의 유형</span>
-              <select id="inquiryKind" name="kind">
+              <span class="field-name">
+                <span data-en="Inquiry type">문의 유형</span><span aria-hidden="true" class="req">*</span>
+              </span>
+              <select aria-describedby="kindError" id="inquiryKind" name="kind" required="">
+                <option data-en="Please select an inquiry type." selected="" value="">
+                  문의 유형을 선택해 주세요.
+                </option>
                 <option data-en="General inquiry" value="general">일반 도입 문의</option>
                 <option data-en="Subscription" value="saas">구독형</option>
                 <option data-en="On-premises" value="local">설치형 (사내 서버 · 로컬 AI)</option>
                 <option data-en="Early pilot" value="beta">초기 실증 참여</option>
                 <option data-en="Product information" value="brochure">제품 소개 자료 요청</option>
               </select>
+              <p class="field-error" data-en="* Required field" hidden="" id="kindError">
+                * 필수 입력 항목
+              </p>
             </label>
             <label class="field full">
-              <span data-en="Your question">문의 내용</span>
-              <textarea id="message" maxlength="1500" name="message" required="" rows="4"></textarea>
+              <span class="field-name">
+                <span data-en="Your question">문의 내용</span><span aria-hidden="true" class="req">*</span>
+              </span>
+              <textarea
+                aria-describedby="messageError"
+                id="message"
+                maxlength="1500"
+                name="message"
+                required=""
+                rows="4"
+              ></textarea>
+              <p class="field-error" data-en="* Required field" hidden="" id="messageError">
+                * 필수 입력 항목
+              </p>
             </label>
           </div>
-          <p
-            class="form-note"
-            data-en="Send through your email app or copy the text to admin@4zahri.com. Please avoid including sensitive partner data or personal information.">
-            이메일 앱에서 직접 전송하거나 내용을 복사해 admin@4zahri.com으로 보내 주세요. 민감한 거래처 자료나
-            개인정보는 적지 마세요.
+          <p class="form-note">
+            <span data-en="The information you enter is used to answer your inquiry.">
+              입력하신 정보는 문의 상담 및 답변을 위해 이용됩니다.
+            </span>
+            <span
+              data-en="Please do not include sensitive information or confidential company information.">
+              문의 내용에 민감정보나 회사 기밀정보가 포함되지 않도록 유의해 주세요.
+            </span>
           </p>
-          <div class="form-buttons">
+          <div class="form-buttons" id="formActions">
             <button class="btn primary" type="submit">
-              <span data-en="Open email app">이메일 앱 열기</span>
-              ↗
+              <span data-en="Send inquiry">문의 접수하기</span>
             </button>
             <button class="btn" id="copyBtn" type="button">
               <span data-en="Copy text">내용 복사</span>
             </button>
           </div>
+          <div hidden="" id="sendConfirm">
+            <p class="form-note" data-en="Send this inquiry?">이 내용으로 전송할까요?</p>
+            <div class="form-buttons">
+              <button class="btn primary" id="sendYes" type="button">
+                <span data-en="Send">전송</span>
+              </button>
+              <button class="btn" id="sendNo" type="button">
+                <span data-en="Cancel">취소</span>
+              </button>
+            </div>
+          </div>
           <p aria-live="polite" class="status-msg" id="formStatus" role="status"></p>
         </form>
-        <a class="textlink" href="mailto:admin@4zahri.com">admin@4zahri.com</a>
+        <a class="textlink" href="mailto:admin@4zahri.com">이메일로 직접 문의하기</a>
       </div>
     </dialog>
 

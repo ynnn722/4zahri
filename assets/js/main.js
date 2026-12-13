@@ -119,6 +119,11 @@
       tr("내자리 제품 소개", "MyAiDeck product introduction"),
     );
     $("#formStatus").textContent = "";
+    $("#emailDomain").setAttribute("aria-label", tr("이메일 도메인", "Email domain"));
+    $("#emailDomainCustom").setAttribute(
+      "aria-label",
+      tr("도메인 직접 입력", "Enter the domain"),
+    );
     syncPreviewText();
     closeMenu();
   }
@@ -216,8 +221,12 @@
   function openInquiry(kind, trigger) {
     lastTrigger = trigger;
     closeMenu();
-    $("#inquiryKind").value = kind;
+    $("#inquiryKind").value = "";
     $("#formStatus").textContent = "";
+    $("#formStatus").classList.remove("is-ok", "is-err");
+    $("#sendConfirm").hidden = true;
+    $("#formActions").hidden = false;
+    clearRequiredErrors();
     if (kind === "brochure" && !$("#message").value.trim())
       $("#message").value = tr(
         "내자리 제품 소개 자료를 요청합니다.",
@@ -233,13 +242,13 @@
     privacy: {
       ko: [
         "문의 개인정보 안내",
-        "이 문의 양식은 입력하신 내용을 웹사이트 서버로 전송하거나 저장하지 않습니다. 작성한 내용을 사용 중인 이메일 앱으로 연결하거나 클립보드에 복사하는 기능만 제공합니다.",
-        "admin@4zahri.com으로 보내주신 회사명, 담당자명 및 문의 내용은 도입 상담과 회신에만 사용되며, 상담이 끝난 뒤 관련 법령상 보존 의무가 없는 경우 지체 없이 파기합니다. 개인정보 관련 문의: admin@4zahri.com",
+        "도입 문의에 입력한 회사명, 담당자 성함, 이메일, 문의 내용은 admin@4zahri.com으로 전달됩니다. 문의 내용은 이 웹사이트 서버에 저장하지 않습니다.",
+        "전달된 정보는 도입 상담과 회신에만 사용되며, 상담이 끝난 뒤 관련 법령상 보존 의무가 없는 경우 지체 없이 파기합니다. 개인정보 관련 문의: admin@4zahri.com",
       ],
       en: [
         "Inquiry privacy notice",
-        "This form does not transmit or store your entries on a web server. It only prepares a message for your email app or copies the text to your clipboard.",
-        "Company name, contact name and inquiry details emailed to admin@4zahri.com are used solely to respond to your consultation request and are deleted once no longer needed unless retention is required by law. Contact: admin@4zahri.com",
+        "Company name, contact name, email, and inquiry details entered here are delivered to admin@4zahri.com. They are not stored on this website.",
+        "The information is used only to respond to your consultation request and is deleted once no longer needed unless retention is required by law. Contact: admin@4zahri.com",
       ],
     },
     terms: {
@@ -323,44 +332,252 @@
   const form = $("#contactForm");
   function summary() {
     const data = new FormData(form);
-    const kind = $("#inquiryKind").selectedOptions[0].textContent;
+    const kind = $("#inquiryKind").selectedOptions[0].textContent.trim();
     const msg = String(data.get("message")).trim();
-    if (!msg) {
-      $("#message").setCustomValidity(
-        tr("문의 내용을 입력해 주세요.", "Please enter your question."),
-      );
-      form.reportValidity();
-      return null;
-    }
+    if (!msg || !$("#inquiryKind").value) return null;
     const parts = [tr("문의 유형: ", "Inquiry type: ") + kind];
     if (String(data.get("company")).trim())
       parts.push(tr("회사명: ", "Company: ") + String(data.get("company")).trim());
     if (String(data.get("name")).trim())
       parts.push(tr("담당자: ", "Name: ") + String(data.get("name")).trim());
+    if (String(data.get("email")).trim())
+      parts.push(tr("이메일: ", "Email: ") + String(data.get("email")).trim());
     parts.push("", msg);
     return {
       subject: tr("[내자리 문의] ", "[MyAiDeck inquiry] ") + kind,
       body: parts.join("\n"),
     };
   }
-  $("#message").addEventListener("input", () => $("#message").setCustomValidity(""));
+  $("#message").addEventListener("input", () => {
+    $("#message").setCustomValidity("");
+    syncRequiredErrors(false);
+  });
+  const emailLocal = $("#emailLocal");
+  const emailDomain = $("#emailDomain");
+  const emailDomainCustom = $("#emailDomainCustom");
+  function syncEmailDomain() {
+    const custom = emailDomain.value === "custom";
+    emailDomainCustom.hidden = !custom;
+    emailDomainCustom.required = custom;
+    emailDomainCustom.classList.toggle("email-domain-custom", custom);
+    if (!custom) {
+      emailDomainCustom.value = "";
+      emailDomainCustom.setCustomValidity("");
+    }
+  }
+  function composeEmail() {
+    emailLocal.setCustomValidity("");
+    emailDomain.setCustomValidity("");
+    emailDomainCustom.setCustomValidity("");
+    let local = emailLocal.value.trim();
+    if (local.includes("@")) {
+      const [id, domain] = local.split("@");
+      local = id.trim();
+      emailLocal.value = local;
+      const domainName = (domain || "").trim();
+      const known = Array.from(emailDomain.options).some(
+        (option) => option.value && option.value !== "custom" && option.value === domainName,
+      );
+      emailDomain.value = known ? domainName : "custom";
+      if (!known) emailDomainCustom.value = domainName;
+      syncEmailDomain();
+    }
+    const domain =
+      emailDomain.value === "custom" ? emailDomainCustom.value.trim() : emailDomain.value;
+    if (!local) {
+      emailLocal.setCustomValidity(tr("이메일을 입력해 주세요.", "Please enter your email."));
+      return false;
+    }
+    if (/\s/.test(local)) {
+      emailLocal.setCustomValidity(
+        tr("@ 앞 아이디만 입력해 주세요.", "Enter only the part before @."),
+      );
+      return false;
+    }
+    if (emailDomain.value === "custom" && !domain.includes(".")) {
+      emailDomainCustom.setCustomValidity(
+        tr("도메인을 입력해 주세요. 예: company.com", "Enter a domain, such as company.com."),
+      );
+      return false;
+    }
+    $("#emailFull").value = local + "@" + domain;
+    return true;
+  }
+  const requiredWatch = { kind: false, email: false, message: false };
+  function emailRequiredOk() {
+    const local = emailLocal.value.trim();
+    const domainOk = emailDomain.value !== "custom" || emailDomainCustom.value.trim();
+    return Boolean(local) && domainOk;
+  }
+  function syncRequiredErrors(reveal) {
+    const checks = {
+      kind: Boolean($("#inquiryKind").value),
+      email: emailRequiredOk(),
+      message: Boolean($("#message").value.trim()),
+    };
+    if (reveal) {
+      requiredWatch.kind = !checks.kind;
+      requiredWatch.email = !checks.email;
+      requiredWatch.message = !checks.message;
+    } else {
+      if (checks.kind) requiredWatch.kind = false;
+      if (checks.email) requiredWatch.email = false;
+      if (checks.message) requiredWatch.message = false;
+    }
+    $("#kindError").hidden = !requiredWatch.kind;
+    $("#emailError").hidden = !requiredWatch.email;
+    $("#messageError").hidden = !requiredWatch.message;
+    $("#inquiryKind").setAttribute("aria-invalid", String(requiredWatch.kind));
+    emailLocal.setAttribute("aria-invalid", String(requiredWatch.email));
+    $("#message").setAttribute("aria-invalid", String(requiredWatch.message));
+    return checks.kind && checks.email && checks.message;
+  }
+  function clearRequiredErrors() {
+    requiredWatch.kind = false;
+    requiredWatch.email = false;
+    requiredWatch.message = false;
+    $("#kindError").hidden = true;
+    $("#emailError").hidden = true;
+    $("#messageError").hidden = true;
+    $("#inquiryKind").setAttribute("aria-invalid", "false");
+    emailLocal.setAttribute("aria-invalid", "false");
+    $("#message").setAttribute("aria-invalid", "false");
+  }
+  emailDomain.addEventListener("change", () => {
+    syncEmailDomain();
+    syncRequiredErrors(false);
+  });
+  emailLocal.addEventListener("input", () => {
+    emailLocal.setCustomValidity("");
+    syncRequiredErrors(false);
+  });
+  emailDomainCustom.addEventListener("input", () => {
+    emailDomainCustom.setCustomValidity("");
+    syncRequiredErrors(false);
+  });
+  $("#inquiryKind").addEventListener("change", () => syncRequiredErrors(false));
+  form.addEventListener("reset", () => {
+    requestAnimationFrame(() => {
+      syncEmailDomain();
+      clearRequiredErrors();
+    });
+  });
+  syncEmailDomain();
+  function prepareInquiry() {
+    const filled = syncRequiredErrors(true);
+    const composed = composeEmail();
+    if (!filled) {
+      const first = form.querySelector(".field-error:not([hidden])");
+      if (first) first.scrollIntoView({ block: "nearest" });
+      return false;
+    }
+    if (!composed || !form.reportValidity()) return false;
+    return true;
+  }
+  let sending = false;
+  function setStatus(text, kind) {
+    const el = $("#formStatus");
+    el.textContent = text;
+    el.classList.toggle("is-ok", kind === "ok");
+    el.classList.toggle("is-err", kind === "err");
+  }
+  function resetSendConfirm() {
+    $("#sendConfirm").hidden = true;
+    $("#formActions").hidden = false;
+    $("#sendYes").disabled = false;
+    $("#sendNo").disabled = false;
+  }
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
-    const s = summary();
-    if (!s) return;
-    $("#formStatus").textContent = tr(
-      "이메일 앱에서 전송을 완료해 주세요. 아직 접수된 상태가 아닙니다.",
-      "Please complete sending in your email app. Nothing has been submitted yet.",
-    );
-    location.href =
-      "mailto:admin@4zahri.com?subject=" +
-      encodeURIComponent(s.subject) +
-      "&body=" +
-      encodeURIComponent(s.body);
+    if (sending || !$("#sendConfirm").hidden) return;
+    if (!prepareInquiry()) return;
+    if (!summary()) return;
+    $("#formActions").hidden = true;
+    $("#sendConfirm").hidden = false;
+    setStatus("");
+    $("#sendYes").focus();
+  });
+  $("#sendNo").addEventListener("click", () => {
+    if (sending) return;
+    resetSendConfirm();
+  });
+  $("#sendYes").addEventListener("click", async () => {
+    if (sending) return;
+    if (!prepareInquiry()) return;
+    const kind = $("#inquiryKind").selectedOptions[0].textContent.trim();
+    const data = new FormData(form);
+    ["company", "name", "email", "message"].forEach((key) => {
+      const value = String(data.get(key) || "").trim();
+      if (value) data.set(key, value);
+      else data.delete(key);
+    });
+    data.set("inquiry_type", kind);
+    data.delete("kind");
+    data.set("_subject", tr("[내자리 문의] ", "[MyAiDeck inquiry] ") + kind);
+    data.set("_replyto", String(data.get("email") || ""));
+    if (form.action.includes("/f/xxxxxxxx")) {
+      resetSendConfirm();
+      setStatus(
+        tr(
+          "문의 접수 주소가 아직 설정되지 않았습니다.",
+          "The inquiry address is not configured yet.",
+        ),
+        "err",
+      );
+      return;
+    }
+    sending = true;
+    $("#sendYes").disabled = true;
+    $("#sendNo").disabled = true;
+    setStatus(tr("보내는 중입니다.", "Sending…"));
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+      if (res.ok) {
+        form.reset();
+        resetSendConfirm();
+        setStatus(
+          tr(
+            "문의가 접수되었습니다. 남겨 주신 이메일로 회신드리겠습니다.",
+            "Your inquiry has been received. We will reply to the email you provided.",
+          ),
+          "ok",
+        );
+        return;
+      }
+      resetSendConfirm();
+      setStatus(
+        res.status === 429
+          ? tr(
+              "접수가 잠시 제한되었습니다. 잠시 후 다시 시도해 주세요.",
+              "Too many submissions. Please try again in a little while.",
+            )
+          : tr(
+              "전송하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+              "Could not send your inquiry. Please try again.",
+            ),
+        "err",
+      );
+    } catch {
+      resetSendConfirm();
+      setStatus(
+        tr(
+          "전송하지 못했습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.",
+          "Could not send your inquiry. Check your connection and try again.",
+        ),
+        "err",
+      );
+    } finally {
+      sending = false;
+      $("#sendYes").disabled = false;
+      $("#sendNo").disabled = false;
+    }
   });
   $("#copyBtn").addEventListener("click", async () => {
-    if (!form.reportValidity()) return;
+    if (!prepareInquiry()) return;
     const s = summary();
     if (!s) return;
     const value = s.subject + "\n\n" + s.body;
@@ -378,9 +595,11 @@
         el.remove();
         if (!ok) throw Error("copy");
       }
-      $("#formStatus").textContent = tr(
-        "복사했습니다. admin@4zahri.com으로 보내 주세요.",
-        "Copied. Please email admin@4zahri.com.",
+      setStatus(
+        tr(
+          "복사했습니다. admin@4zahri.com으로 보내 주세요.",
+          "Copied. Please email admin@4zahri.com.",
+        ),
       );
     } catch {
       let el = $("#manualCopy");
@@ -394,9 +613,8 @@
       el.value = value;
       el.focus();
       el.select();
-      $("#formStatus").textContent = tr(
-        "아래 내용을 직접 복사해 주세요.",
-        "Please copy the text below manually.",
+      setStatus(
+        tr("아래 내용을 직접 복사해 주세요.", "Please copy the text below manually."),
       );
     }
   });
